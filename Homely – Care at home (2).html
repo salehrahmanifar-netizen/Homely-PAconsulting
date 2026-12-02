@@ -297,16 +297,31 @@ $('#setBtn').onclick=()=>$('#settings').showModal();$('#closeS').onclick=()=>$('
 [$('#settings'),$('#account')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 /* ---------- Account ---------- */
-const supabaseConfig=window.HOMELY_SUPABASE_CONFIG||{};
 const authOriginIsSecure=()=>location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const supabaseConfig=window.HOMELY_SUPABASE_CONFIG||{};
+function supabaseKeyIsSecret(key){
+  if(/^(sb_secret_|service_role)/i.test(key))return true;
+  const parts=key.split('.');
+  if(parts.length!==3)return false;
+  try{const payload=parts[1].replace(/-/g,'+').replace(/_/g,'/'),decoded=atob(payload+'='.repeat((4-payload.length%4)%4));return JSON.parse(decoded).role==='service_role'}catch{return false}
+}
+function getSupabaseConfigIssue(){
+  const url=typeof supabaseConfig.url==='string'?supabaseConfig.url.trim():'';
+  const key=typeof supabaseConfig.publishableKey==='string'?supabaseConfig.publishableKey.trim():'';
+  if(!url||!key)return'missing';
+  try{if(new URL(url).protocol!=='https:')return'invalid'}catch{return'invalid'}
+  return supabaseKeyIsSecret(key)?'unsafe':'';
+}
 const authStorage={
   getItem:key=>key.endsWith('-code-verifier')?localStorage.getItem(key):sessionStorage.getItem(key),
   setItem:(key,value)=>key.endsWith('-code-verifier')?localStorage.setItem(key,value):sessionStorage.setItem(key,value),
   removeItem:key=>key.endsWith('-code-verifier')?localStorage.removeItem(key):sessionStorage.removeItem(key)
 };
-const authClient=authOriginIsSecure()&&window.supabase&&supabaseConfig.url&&supabaseConfig.publishableKey
-  ?window.supabase.createClient(supabaseConfig.url,supabaseConfig.publishableKey,{auth:{storage:authStorage,autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}})
-  :null;
+let authConfigIssue=getSupabaseConfigIssue(),authClient=null;
+if(!authConfigIssue&&!window.supabase)authConfigIssue='client';
+if(authOriginIsSecure()&&!authConfigIssue)try{
+  authClient=window.supabase.createClient(supabaseConfig.url.trim(),supabaseConfig.publishableKey.trim(),{auth:{storage:authStorage,autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+}catch(error){console.error('Could not initialize Supabase authentication');authConfigIssue='invalid'}
 let accountSyncQueue=Promise.resolve(),dataSyncConsentAt=null,passwordRecovery=false;
 const api={
   signIn:(email,password)=>authClient.auth.signInWithPassword({email,password}),
@@ -321,15 +336,22 @@ function reportAccountError(error){
   console.error('Account operation failed',error);
   const isDatabaseSetupError=error&&(String(error.code||'').startsWith('PGRST')||String(error.message||'').includes('account_data'));
   const message=error&&error.status===429?'Too many attempts. Please wait a while and try again.':isDatabaseSetupError?'Account storage is unavailable. Check that the database setup script has been applied.':'We could not complete that account request. Check your details or try again.';
-  const target=$('#aErr');if(target&&$('#account').open)target.textContent=message;else toast('Account operation failed: '+message);
+  const target=$('#aErr'),status=$('#aStatus');if(status)status.textContent='';if(target&&$('#account').open)target.textContent=message;else toast('Account operation failed: '+message);
 }
 function persistAccountData(){
   if(!user||!authClient||!data)return;
   const userId=user.id;
   const payload={data:JSON.parse(JSON.stringify(data)),settings:{...S},consentAt:dataSyncConsentAt||new Date().toISOString()};
-  const write=accountSyncQueue.then(()=>api.save(userId,payload));
-  accountSyncQueue=write.catch(error=>reportAccountError(error));
+  const write=accountSyncQueue.catch(()=>{}).then(()=>api.save(userId,payload));
+  accountSyncQueue=write;
+  write.catch(error=>reportAccountError(error));
   return write;
+}
+function setAccountFormBusy(form,busy,statusText){
+  if(!form)return;
+  form.setAttribute('aria-busy',String(busy));
+  form.querySelectorAll('button').forEach(button=>button.disabled=busy);
+  const status=form.querySelector('#aStatus');if(status&&statusText!==undefined)status.textContent=statusText;
 }
 function showWelcomeGate(){
   if(user||sessionStorage.getItem('homely-guest-confirmed')==='1')return;
@@ -339,15 +361,19 @@ function showWelcomeGate(){
 function renderAccount(){
   $('#acctBtn').textContent=user?'👤 '+(user.user_metadata&&user.user_metadata.display_name||user.email):'Sign in';
   if(passwordRecovery){
-    $('#aBody').innerHTML=`<form id="recoveryForm"><p>Choose a new password with at least 12 characters.</p><label for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" minlength="12" required><p class="err" id="aErr" role="alert"></p><button class="btn" type="submit">Update password</button></form>`;
+    $('#aBody').innerHTML=`<form id="recoveryForm"><p>Choose a new password with at least 12 characters.</p><label for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" minlength="12" required><p class="err" id="aErr" role="alert"></p><p class="meta" id="aStatus" role="status" aria-live="polite"></p><button class="btn" type="submit">Update password</button></form>`;
   }else if(user){
-    $('#aBody').innerHTML=`<p>Signed in as <b>${esc(user.user_metadata&&user.user_metadata.display_name||user.email)}</b> (${esc(user.email)}).</p><p class="meta">Your app data, including wellbeing answers and help requests, syncs to your account database.</p><button class="btn" id="outBtn" style="margin-top:.8rem">Sign out</button>`;
+    $('#aBody').innerHTML=`<p>Signed in as <b>${esc(user.user_metadata&&user.user_metadata.display_name||user.email)}</b> (${esc(user.email)}).</p><p class="meta">Your app data, including wellbeing answers and help requests, syncs to your account database.</p><p class="err" id="aErr" role="alert"></p><p class="meta" id="aStatus" role="status" aria-live="polite"></p><button class="btn" id="outBtn" style="margin-top:.8rem">Sign out</button>`;
   }else if(!authOriginIsSecure()){
     $('#aBody').innerHTML='<p class="err" role="alert">For secure account access, open this app from an HTTPS site or localhost rather than a file on your computer.</p>';
+  }else if(!authClient&&authConfigIssue==='missing'){
+    $('#aBody').innerHTML='<p class="err" role="alert">Account access is not configured yet. Add the Supabase project URL and publishable key as the GitHub Actions variables <b>SUPABASE_URL</b> and <b>SUPABASE_PUBLISHABLE_KEY</b>, then run the database setup script in the Supabase SQL Editor.</p>';
+  }else if(!authClient&&authConfigIssue==='unsafe'){
+    $('#aBody').innerHTML='<p class="err" role="alert">Account access is disabled because the configured key is a secret/service-role key. Use a Supabase publishable key (or legacy anon key) instead.</p>';
   }else if(!authClient){
-    $('#aBody').innerHTML='<p class="err" role="alert">Account sign-in is not configured. Add your Supabase project URL and publishable key to <b>supabase-config.js</b>, then apply the database setup script.</p>';
+    $('#aBody').innerHTML='<p class="err" role="alert">Account access could not start. Check the Supabase URL/key and make sure the Supabase client script loaded, then reload the page.</p>';
   }else{
-    $('#aBody').innerHTML=`<form id="authForm"><p class="meta">Use a verified email address. New accounts must verify their email before signing in. Use a unique password of at least 12 characters.</p><label for="an">Name (for new accounts)</label><input type="text" id="an" autocomplete="name" maxlength="80"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email" required><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password" required><label style="display:flex;gap:.6rem;align-items:flex-start;font-weight:400"><input type="checkbox" id="syncConsent" required style="width:1.5rem;height:1.5rem;accent-color:var(--ac);flex:none">I understand my tasks, settings, wellbeing answers and help requests will sync to my account, and may include sensitive health information.</label><p class="err" id="aErr" role="alert"></p><div class="chips"><button class="btn" type="submit" data-auth-action="signin">Sign in</button><button class="btn o" type="submit" data-auth-action="signup">Create account</button></div><button class="btn o" type="button" id="forgotPassword" style="margin-top:.7rem">Forgot password?</button></form>`;
+    $('#aBody').innerHTML=`<form id="authForm"><p class="meta">Use a verified email address. New accounts must verify their email before signing in. Use a unique password of at least 12 characters.</p><label for="an">Name (for new accounts)</label><input type="text" id="an" autocomplete="name" maxlength="80"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email" required><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password" required><label style="display:flex;gap:.6rem;align-items:flex-start;font-weight:400"><input type="checkbox" id="syncConsent" required style="width:1.5rem;height:1.5rem;accent-color:var(--ac);flex:none">I understand my tasks, settings, wellbeing answers and help requests will sync to my account, and may include sensitive health information.</label><p class="err" id="aErr" role="alert"></p><p class="meta" id="aStatus" role="status" aria-live="polite"></p><div class="chips"><button class="btn" type="submit" data-auth-action="signin">Sign in</button><button class="btn o" type="submit" data-auth-action="signup">Create account</button></div><button class="btn o" type="button" id="forgotPassword" style="margin-top:.7rem">Forgot password?</button></form>`;
   }
 }
 async function activateAccount(authUser){
@@ -387,33 +413,39 @@ $('#guestContinue').onclick=()=>{sessionStorage.setItem('homely-guest-confirmed'
 $('#welcome').addEventListener('cancel',e=>e.preventDefault());
 $('#aBody').addEventListener('submit',async e=>{
   if(e.target.id==='recoveryForm'){
-    e.preventDefault();const password=$('#newPassword').value;
+    e.preventDefault();const form=e.target,password=$('#newPassword').value;
     if(password.length<12){$('#aErr').textContent='Use a password with at least 12 characters.';return}
+    setAccountFormBusy(form,true,'Updating password…');
     try{const {error}=await api.updatePassword(password);if(error)throw error;passwordRecovery=false;const {error:signOutError}=await api.signOut();if(signOutError)throw signOutError;clearAccount();$('#account').close();toast('Password updated. Sign in with your new password.')}
     catch(error){reportAccountError(error)}
+    finally{if(form.isConnected)setAccountFormBusy(form,false,'')}
     return;
   }
   if(e.target.id!=='authForm')return;e.preventDefault();
-  const action=e.submitter&&e.submitter.dataset.authAction,email=$('#ae').value.trim(),password=$('#ap').value;
+  const form=e.target,submitter=e.submitter||form.querySelector('[data-auth-action="signin"]'),action=submitter.dataset.authAction,email=$('#ae').value.trim(),password=$('#ap').value;
   if(!$('#syncConsent').checked){$('#aErr').textContent='Please agree to account data syncing before continuing.';return}
   if(action==='signup'&&password.length<12){$('#aErr').textContent='Use a unique password with at least 12 characters.';$('#ap').focus();return}
-  dataSyncConsentAt=new Date().toISOString();$('#aErr').textContent='';
+  dataSyncConsentAt=new Date().toISOString();$('#aErr').textContent='';setAccountFormBusy(form,true,action==='signup'?'Creating your account…':'Signing in…');
   try{
     const result=action==='signup'?await api.signUp($('#an').value.trim(),email,password,dataSyncConsentAt):await api.signIn(email,password);
     if(result.error)throw result.error;
     if(action==='signup'&&!result.data.session){$('#aErr').textContent='Check your email for a verification link before signing in.';return}
     await activateAccount(result.data.user);$('#account').close();sessionStorage.removeItem('homely-guest-confirmed');if($('#welcome').open)$('#welcome').close();toast('Signed in successfully');
   }catch(error){reportAccountError(error)}
+  finally{if(form.isConnected)setAccountFormBusy(form,false,'')}
 });
 $('#aBody').addEventListener('click',async e=>{
   if(e.target.id==='forgotPassword'){
     const email=$('#ae').value.trim();if(!email){$('#aErr').textContent='Enter your email address first.';$('#ae').focus();return}
-    try{const {error}=await api.resetPassword(email);if(error)throw error;$('#aErr').textContent='If that address has an account, password reset instructions have been emailed.'}
+    const form=$('#authForm');$('#aErr').textContent='';setAccountFormBusy(form,true,'Sending password reset instructions…');
+    try{const {error}=await api.resetPassword(email);if(error)throw error;$('#aStatus').textContent='If that address has an account, password reset instructions have been emailed.'}
     catch(error){reportAccountError(error)}
+    finally{if(form.isConnected)setAccountFormBusy(form,false,$('#aStatus').textContent)}
   }
-  if(e.target.id==='outBtn'){
+  if(e.target.closest('#outBtn')){
+    const button=$('#outBtn');button.disabled=true;button.textContent='Signing out…';$('#aErr').textContent='';
     try{await accountSyncQueue;const {error}=await api.signOut();if(error)throw error;clearAccount();$('#account').close();toast('Signed out')}
-    catch(error){reportAccountError(error)}
+    catch(error){reportAccountError(error);if(button.isConnected){button.disabled=false;button.textContent='Sign out'}}
   }
 });
 if(authClient){
@@ -432,7 +464,7 @@ if(authClient){
 const ROOMS=['Kitchen','Living room','Bedroom','Bathroom','Garden','Safety','Whole home'];
 $('#tr').innerHTML=ROOMS.map(r=>`<option value="${r}">${r}</option>`).join('');
 const STREAK_GOAL=30;
-const SEED=()=>({xp:0,done:0,nid:7,taskLogDates:[],bestStreak:0,streakRewardUnlocked:false,tasks:[
+const SEED=()=>({xp:0,done:0,nid:7,unlockedBadges:[],taskLogDates:[],bestStreak:0,streakRewardUnlocked:false,tasks:[
  {id:1,t:'Open windows for 10 minutes',r:'Whole home',p:10,w:'Me',d:false},
  {id:2,t:'Wash up and wipe worktops',r:'Kitchen',p:20,w:'Me',d:false},
  {id:3,t:'Test the smoke alarm',r:'Safety',p:30,w:'Family',d:false},
@@ -458,16 +490,24 @@ function loadData(){data=ls.get('homely-data:guest')||SEED();ensureStreakState()
 const save=()=>{if(user)persistAccountData();else ls.set('homely-data:guest',data)};
 const TITLES=['Home starter','Tidy beginner','Cosy keeper','Comfort captain','Wellness warden','Home hero'];
 const BADGES=[[1,'First tick'],[5,'Five done'],[15,'Fifteen done'],[40,'Home hero']];
+function syncUnlockedBadges(){
+  const saved=Array.isArray(data.unlockedBadges)?data.unlockedBadges:[];
+  const unlocked=new Set(saved.filter(id=>BADGES.some(([threshold])=>threshold===id)));
+  BADGES.forEach(([threshold])=>{if(data.done>=threshold)unlocked.add(threshold)});
+  const next=[...unlocked].sort((a,b)=>a-b),changed=next.length!==saved.length||next.some((id,index)=>id!==saved[index]);
+  data.unlockedBadges=next;return changed;
+}
 const lvlOf=x=>Math.floor(x/100);
 
 /* ---------- Tasks ---------- */
 function renderTasks(){
+  if(syncUnlockedBadges()){if(user)persistAccountData();else ls.set('homely-data:guest',data)}
   const L=lvlOf(data.xp);
   $('#hello').textContent=user?'Hello, '+(user.user_metadata&&user.user_metadata.display_name||user.email):'Hello – sign in to save your progress to an account';
   $('#lv').textContent=L+1;$('#lvName').textContent='Level '+(L+1)+' · '+TITLES[Math.min(L,TITLES.length-1)];
   const pct=data.xp%100,b=$('#xpBar');b.setAttribute('aria-valuenow',pct);b.firstElementChild.style.width=pct+'%';
   $('#xpTxt').textContent=data.xp+' points · '+(100-pct)+' to next level';
-  $('#badges').innerHTML=BADGES.map(([n,l])=>`<span class="bdg ${data.done>=n?'on':''}">${data.done>=n?'★ ':'🔒 '}${l}</span>`).join('');
+  $('#badges').innerHTML=BADGES.map(([n,l])=>`<span class="bdg ${data.unlockedBadges.includes(n)?'on':''}">${data.unlockedBadges.includes(n)?'★ ':'🔒 '}${l}</span>`).join('');
   $('#list').innerHTML=data.tasks.map(t=>`<li class="${t.d?'done':''}"><input type="checkbox" id="c${t.id}" data-id="${t.id}" ${t.d?'checked':''}><label for="c${t.id}" class="tx" style="margin:0;font-weight:400"><span class="tx-in">${esc(t.t)}</span><span class="meta">${esc(t.r)} · ${esc(t.w)}</span></label><button class="un" data-un="${t.id}" aria-label="Undo crossing off ${esc(t.t)}">✕</button><button class="rm" data-rm="${t.id}" aria-label="Delete ${esc(t.t)}">🗑</button></li>`).join('');
   $('#empty').hidden=data.tasks.length>0;
   $('#clearDone').disabled=!data.tasks.some(t=>t.d);
@@ -513,7 +553,7 @@ function renderStreak(){
 const st=document.createElement('style');st.textContent='.paper label.tx{display:block}';document.head.appendChild(st);
 function setDone(id,v){
   const t=data.tasks.find(x=>x.id==id);if(!t||t.d===v)return;const before=lvlOf(data.xp);
-  t.d=v;data.xp=Math.max(0,data.xp+(v?t.p:-t.p));data.done=Math.max(0,data.done+(v?1:-1));if(v)recordTaskLog();save();renderTasks();renderStreak();
+  t.d=v;data.xp=Math.max(0,data.xp+(v?t.p:-t.p));data.done=Math.max(0,data.done+(v?1:-1));if(v)recordTaskLog();syncUnlockedBadges();save();renderTasks();renderStreak();
   const c=$(`#c${id}`)||0;
   if(v){const a=lvlOf(data.xp);toast(a>before?'🎉 Level up! You are now level '+(a+1):'+'+t.p+' points – nicely done!')}else toast('Undone (−'+t.p+' points)');
   (v?$(`[data-id="${id}"]`):$(`[data-id="${id}"]`))?.focus();

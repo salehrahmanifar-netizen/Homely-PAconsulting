@@ -1,9 +1,8 @@
-# Deploy the Homely app to GitHub Pages.
-name: Deploy Homely to Pages
+name: Deploy Homely to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +36,38 @@ jobs:
           cp "$html_file" _site/index.html
           cp supabase-config.js homely-logo.png _site/
           touch _site/.nojekyll
+      - name: Configure Supabase client
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] && [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Supabase auth is not configured. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY as repository Actions variables."
+            exit 0
+          fi
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Set both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY repository variables."
+            exit 1
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const url = process.env.SUPABASE_URL;
+            const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+            let parsed;
+            try { parsed = new URL(url); } catch { throw new Error("SUPABASE_URL must be a valid HTTPS URL."); }
+            if (parsed.protocol !== "https:") throw new Error("SUPABASE_URL must use HTTPS.");
+            const jwtPayload = key.split(".")[1];
+            let isServiceRole = /^(sb_secret_|service_role)/i.test(key);
+            if (jwtPayload) {
+              try {
+                const payload = JSON.parse(Buffer.from(jwtPayload.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
+                isServiceRole ||= payload.role === "service_role";
+              } catch {}
+            }
+            if (isServiceRole) throw new Error("A service-role or secret key cannot be published to the browser.");
+            const config = { url, publishableKey: key };
+            fs.writeFileSync("_site/supabase-config.js", `window.HOMELY_SUPABASE_CONFIG = Object.freeze(${JSON.stringify(config)});\n`);
+          '
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
