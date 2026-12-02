@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="sage" data-font="nunito" data-size="1" data-dys="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homely – Care at home</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5ee;--card:#fbfdfb;--ink:#24352c;--muted:#53665a;--ac:#5f9b7a;--ac2:#dcebe0;--on:#fff;--paper:#fffef7;--line:#cfe0e8;--pen:#d62828;--bd:#c5d8ca;--ff:Nunito,system-ui,sans-serif;--fs:1;--house:#5f9b7a;color-scheme:light}
+[data-theme=blush]{--bg:#fbeff0;--card:#fffafa;--ink:#432a30;--muted:#6d4f56;--ac:#c9737f;--ac2:#f7dde0;--bd:#ebcdd1;--house:#c9737f}
+[data-theme=sky]{--bg:#eaf3fa;--card:#fafdff;--ink:#1f3447;--muted:#4a6276;--ac:#4f8fc0;--ac2:#d9eaf6;--bd:#c2d9ea;--house:#4f8fc0}
+[data-theme=lavender]{--bg:#f1eef9;--card:#fcfbff;--ink:#31294a;--muted:#5a5275;--ac:#8470c4;--ac2:#e3ddf5;--bd:#d3cae9;--house:#8470c4}
+[data-theme=night]{--bg:#18211d;--card:#222e28;--ink:#e9f2ec;--muted:#b3c4ba;--ac:#7fc9a0;--ac2:#2f4338;--on:#10231a;--paper:#2b362f;--line:#3b4a41;--pen:#ff6b6b;--bd:#41524859;--bd:#455a4e;--house:#7fc9a0;color-scheme:dark}
+[data-theme=contrast]{--bg:#000;--card:#000;--ink:#fff;--muted:#fff;--ac:#ffeb3b;--ac2:#222;--on:#000;--paper:#000;--line:#555;--pen:#ff5252;--bd:#ffeb3b;--house:#ffeb3b;color-scheme:dark}
+[data-font=lexend]{--ff:Lexend,Verdana,sans-serif}
+[data-font=atkinson]{--ff:"Atkinson Hyperlegible",Verdana,sans-serif}
+[data-font=serif]{--ff:Georgia,"Times New Roman",serif}
+[data-font=mono]{--ff:ui-monospace,Consolas,monospace}
+[data-dys="1"]{--ff:Lexend,Verdana,sans-serif}
+[data-dys="1"] body{letter-spacing:.05em;word-spacing:.18em;line-height:1.9;text-align:left}
+[data-dys="1"] em,[data-dys="1"] i{font-style:normal}
+:root{box-sizing:border-box}*{box-sizing:border-box}
+html{font-size:calc(100% * var(--fs))}
+body{margin:0;font:1rem/1.55 var(--ff);color:var(--ink);background:var(--bg);min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+[data-dys="1"][data-theme=sage] body,[data-dys="1"][data-theme=sky] body,[data-dys="1"][data-theme=blush] body,[data-dys="1"][data-theme=lavender] body{background-color:#faf3e0}
+.bgart{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--house);background:radial-gradient(60rem 40rem at 90% -10%,color-mix(in srgb,var(--ac) 24%,transparent),transparent 60%),radial-gradient(50rem 36rem at -10% 40%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 60%),radial-gradient(44rem 30rem at 55% 110%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 60%)}
+.bgart svg{position:absolute;right:0;bottom:0;width:max(100%,46rem);height:auto;opacity:.17}
+.links{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.lk{display:block;color:var(--ink);text-decoration:none;margin:0;transition:transform .15s,border-color .15s}
+.lk:hover{transform:translateY(-2px);border-color:var(--ac)}
+.lk b{display:block;font-size:1.1rem}.lk span{display:block;color:var(--muted)}
+.lk small{display:block;margin-top:.4rem;font-weight:700;text-decoration:underline}
+h1,h2,h3{line-height:1.2;margin:0 0 .5rem}h1{font-size:1.7rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+p{margin:.3rem 0}
+:focus-visible{outline:.2rem solid var(--ac);outline-offset:.15rem}
+[data-theme=sage] :focus-visible,[data-theme=blush] :focus-visible,[data-theme=sky] :focus-visible,[data-theme=lavender] :focus-visible{outline-color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--bd);padding:.6rem 1rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{display:flex;align-items:center;min-width:0}
+.logo-mark{display:block;flex:none;width:clamp(13rem,34vw,16rem);height:auto}
+.logo-word{font-family:Lexend,Nunito,system-ui,sans-serif;font-size:43px;font-weight:800;letter-spacing:1px}
+.logo-tagline{font-family:Nunito,system-ui,sans-serif;font-size:20px;font-weight:700}
+.btn{min-height:2.9rem;padding:.4rem 1.1rem;border-radius:2rem;border:2px solid var(--ac);background:var(--ac);color:var(--on);font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--bd)}
+.btn.o:hover{border-color:var(--ac);background:var(--ac2)}
+.btn:disabled{opacity:.55;cursor:not-allowed;filter:none;transform:none}
+.hdr-r{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+main{max-width:60rem;margin:0 auto;padding:1rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.tabs button{flex:1;min-width:8rem}
+.tabs button[aria-current=page]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:1.2rem;padding:1.1rem;margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+@media(min-width:48rem){.grid.two{grid-template-columns:1fr 1.2fr;align-items:start}}
+.lvl{display:flex;gap:1rem;align-items:center}
+.ring{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:1.5rem;flex:none}
+.bar{height:1rem;border-radius:1rem;background:var(--ac2);border:2px solid var(--bd);overflow:hidden;margin:.35rem 0}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.streak-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;text-align:center}
+.streak-day{display:grid;justify-items:center;gap:.2rem;min-width:0}
+.streak-day .bdg{padding:.15rem .4rem}
+.survey-actions{justify-content:flex-end;margin-top:.9rem}
+.survey-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .2s ease}
+.survey-panel.is-open{grid-template-rows:1fr;opacity:1}
+.survey-panel-inner{min-height:0;overflow:hidden}
+.bdg{padding:.2rem .7rem;border-radius:2rem;border:2px solid var(--bd);font-size:.9rem;opacity:.55}
+.bdg.on{opacity:1;background:var(--ac2);border-color:var(--ac);font-weight:700}
+.paper{background:var(--paper);border:1px solid var(--bd);border-radius:.6rem;padding:.4rem 1rem .6rem 3.2rem;position:relative;box-shadow:0 .4rem 1rem rgba(0,0,0,.08);transform:rotate(-.4deg);
+background-image:linear-gradient(90deg,transparent 2.4rem,#e57373 2.4rem,#e57373 calc(2.4rem + 2px),transparent calc(2.4rem + 2px)),repeating-linear-gradient(transparent,transparent calc(2.6rem - 1px),var(--line) calc(2.6rem - 1px),var(--line) 2.6rem);background-position:0 0,0 .4rem}
+.paper h2{line-height:2.6rem;margin:0;font-size:1.25rem}
+.paper ul{list-style:none;margin:0;padding:0}
+.paper li{display:flex;align-items:center;gap:.6rem;min-height:2.6rem;line-height:1.3;padding:.2rem 0}
+.paper input[type=checkbox]{width:1.6rem;height:1.6rem;accent-color:var(--ac);flex:none;margin:0;cursor:pointer}
+.tx{flex:1;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 55%/0 .22rem;transition:background-size .45s ease-out;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1rem}
+li.done .tx{background-size:100% .22rem;color:var(--muted)}
+.meta{font-size:.8rem;color:var(--muted);display:block}
+.un{border:0;background:none;color:var(--pen);font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;min-width:2.2rem;min-height:2.2rem;border-radius:50%;display:none}
+li.done .un{display:block}
+.un:hover{background:var(--ac2)}
+.rm{border:0;background:none;color:var(--muted);cursor:pointer;min-width:2.2rem;min-height:2.2rem;border-radius:50%;font:inherit}
+.rm:hover{background:var(--ac2);color:var(--ink)}
+label{font-weight:700;display:block;margin:.7rem 0 .25rem}
+textarea,input[type=text],input[type=email],input[type=password],select{width:100%;min-height:2.9rem;padding:.5rem .8rem;border:2px solid var(--bd);border-radius:.8rem;background:var(--card);color:var(--ink);font:inherit}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{min-height:2.7rem;padding:.3rem .95rem;border-radius:2rem;border:2px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+.sw{display:inline-block;width:1rem;height:1rem;border-radius:50%;margin-right:.4rem;vertical-align:-.1rem;border:2px solid var(--ink)}
+.q{border-top:1px solid var(--bd);padding:.8rem 0}
+.q:first-of-type{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
+.opts label{margin:0;font-weight:400;position:relative}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;min-height:2.7rem;padding:.4rem .95rem;border-radius:2rem;border:2px solid var(--bd);cursor:pointer;transition:all .15s}
+.opts input:checked+span{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.opts input:focus-visible+span{outline:.2rem solid var(--ink);outline-offset:.15rem}
+.err{color:#b3261e;font-weight:700;min-height:1.3rem}
+[data-theme=night] .err,[data-theme=contrast] .err{color:#ff8a80}
+dialog{border:2px solid var(--bd);border-radius:1.2rem;background:var(--card);color:var(--ink);padding:1.2rem;width:min(34rem,94vw);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;font:inherit}
+dialog::backdrop{background:rgba(20,30,25,.5)}
+#welcome::backdrop{background:rgba(20,30,25,.74)}
+dialog h2{margin-bottom:.2rem}
+.guest-warning{padding:.8rem;border:2px solid var(--bd);border-radius:.8rem;background:var(--ac2)}
+.sec{border-top:1px solid var(--bd);padding-top:.8rem;margin-top:.9rem}
+.toast{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,6rem);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:2rem;font-weight:700;transition:transform .3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+[data-motion="0"] *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+section[hidden]{display:none}
+.res{display:grid;gap:.5rem}
+textarea{font:inherit;resize:vertical}
+.req{border:2px solid var(--bd);border-radius:1rem;padding:.8rem;margin-bottom:.6rem}
+.paper li.new{animation:flash 1.8s}
+@keyframes flash{from{background:var(--ac2)}to{background:transparent}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body data-motion="1">
+<div class="bgart" aria-hidden="true"><svg viewBox="0 0 800 320" preserveAspectRatio="xMaxYMax meet"><g fill="currentColor"><circle cx="110" cy="80" r="38" opacity=".45"/><path d="M0 235C150 170 300 255 450 215S700 170 800 225V320H0z" opacity=".4"/><path d="M0 285C200 235 350 295 520 262S720 245 800 272V320H0z" opacity=".75"/><path d="M500 250v-85h160v85z"/><path d="M485 172l95-80 95 80z"/><path d="M625 110V82h22v46z"/><circle cx="190" cy="232" r="34" opacity=".85"/><rect x="185" y="250" width="10" height="36"/><circle cx="260" cy="246" r="24" opacity=".7"/><rect x="256" y="260" width="8" height="26"/><circle cx="720" cy="240" r="28" opacity=".8"/><rect x="716" y="256" width="8" height="30"/></g><g fill="var(--bg)"><path d="M580 150c-9-10-24 0-14 12l14 11 14-11c10-12-5-22-14-12z"/><rect x="530" y="205" width="26" height="45" rx="3"/><rect x="610" y="195" width="32" height="25" rx="3"/></g></svg></div>
+<header>
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 480 135" role="img" aria-labelledby="homely-logo-title" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <title id="homely-logo-title">Homely – Make your home feel effortless.</title>
+      <path d="M118 37V15h17v38" fill="var(--ink)"/>
+      <path d="M86 25 37 67v53h98V67z M70 120V83h32v37z" fill="var(--ac)" fill-rule="evenodd"/>
+      <path d="m26 70 60-52 60 52" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m35 69 51-44 51 44" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 5c2.5 8 4 9.5 12 12-8 2.5-9.5 4-12 12-2.5-8-4-9.5-12-12 8-2.5 9.5-4 12-12Z" fill="var(--ac)"/>
+      <circle cx="43" cy="21" r="2.5" fill="var(--ac)"/>
+      <text x="171" y="77" class="logo-word" fill="var(--ink)" textLength="237" lengthAdjust="spacingAndGlyphs">H<tspan fill="var(--ac)">O</tspan>MELY</text>
+      <text x="173" y="103" class="logo-tagline" fill="var(--muted)">Make your home feel effortless.</text>
+    </svg>
+  </div>
+  <div class="hdr-r">
+    <select id='lang' aria-label='Language' style='width:auto;min-height:2.9rem;border-radius:2rem'></select>
+    <button class="btn o" id="acctBtn" aria-haspopup="dialog">Sign in</button>
+    <button class="btn" id="setBtn" aria-haspopup="dialog">⚙ Settings</button>
+  </div>
+</header>
+<main id="main">
+  <nav class="tabs" aria-label="Sections">
+    <button class="btn o" data-t="tasks" aria-current="page">My home</button>
+    <button class="btn o" data-t="streak">Streak</button>
+    <button class="btn o" data-t="help">Get help</button>
+    <button class="btn o" data-t="links">Helpful links</button>
+  </nav>
+
+  <section id="tasks" aria-labelledby="hT">
+    <div class="card">
+      <p class="meta" id="hello"></p>
+      <h1 id="hT">Little jobs, big difference</h1>
+      <div class="lvl"><div class="ring" id="lv" aria-hidden="true">1</div>
+        <div style="flex:1"><b id="lvName"></b>
+        <div class="bar" id="xpBar" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <span class="meta" id="xpTxt"></span></div></div>
+      <div class="badges" id="badges" aria-label="Badges"></div>
+    </div>
+    <div class="grid two">
+      <div class="card" id="addF" role="group" aria-label="Add a task">
+        <h2>Add a task</h2>
+        <label for="tn">What needs doing?</label>
+        <input type="text" id="tn" maxlength="60" placeholder="e.g. Wipe kitchen worktops" autocomplete="off">
+        <div class="two2">
+          <div><label for="tr">Room</label><select id="tr"></select></div>
+          <div><label for="tp">Task size</label><select id="tp"><option value="10">Quick job</option><option value="20" selected>Medium job</option><option value="30">Big job</option></select></div>
+        </div>
+        <label for="tw">Who’s doing it?</label>
+        <select id='tw'><option value='Me'>Me</option><option value='Family'>Family</option><option value='Carer'>Carer</option></select>
+        <p class="err" id="tErr" role="alert"></p>
+        <button class="btn" type="button" id="addBtn">Add to my list</button>
+      </div>
+      <div>
+        <div class="paper" id="paper"><h2>To do</h2><ul id="list"></ul>
+          <p class="meta" id="empty" style="line-height:2.6rem">Nothing here yet – add your first task.</p></div>
+        <div class="row" style="margin-top:.8rem"><button class="btn o" id="clearDone">Clear crossed-off tasks</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="streak" hidden aria-labelledby="streakHeading">
+    <div class="card">
+      <h1 id="streakHeading">Daily task streak</h1>
+      <p>Complete at least one task each local calendar day to keep your streak. Each date is recorded once when you mark a task complete.</p>
+      <div class="lvl" style="margin-top:.8rem">
+        <div class="ring" id="currentStreak" aria-hidden="true">0</div>
+        <div style="flex:1">
+          <b id="streakLabel">0 days in a row</b>
+          <div class="bar" id="streakBar" role="progressbar" aria-label="Progress to 30-day reward milestone" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i></i></div>
+          <span class="meta" id="streakProgressText"></span>
+        </div>
+      </div>
+      <div class="badges"><span class="bdg" id="bestStreak"></span></div>
+    </div>
+    <div class="card">
+      <h2>Last 7 days</h2>
+      <div class="streak-week" id="streakWeek" aria-label="Task log activity for the last seven days"></div>
+    </div>
+    <div class="card" id="streakReward" aria-live="polite"></div>
+  </section>
+
+  <section id="survey" aria-labelledby="hS">
+    <div class="card survey-intro">
+      <h1 id="hS">Is your home keeping you well?</h1>
+      <p>Answer 8 quick questions about your home with No, A little, In between, Mostly or Yes. There are no wrong answers – the result suggests small tasks to help. New questions appear every 24 hours, or tap “New questions” any time.</p>
+      <div class="chips survey-actions">
+        <button class="btn" type="button" id="surveyToggle" aria-expanded="false" aria-controls="surveyPanel">Do survey</button>
+        <button class="btn o" type="button" id="newQ">🔄 New questions</button>
+      </div>
+    </div>
+    <div class="survey-panel" id="surveyPanel" aria-hidden="true" inert>
+      <div class="survey-panel-inner"><div class="card" id="sf"></div></div>
+    </div>
+    <div class="card" id="result" hidden aria-live="polite"></div>
+  </section>
+<section id='help' hidden aria-labelledby='hHelp'><div class='card'><h1 id='hHelp'>Ask for help</h1><p>Send a request to someone who can help at home. It is saved on this device, and you can email it from your own email app.</p></div><div class='card' id='rq' role='group' aria-label='Ask for help'><label for='rn'>Your name</label><input type='text' id='rn' autocomplete='name'><label for='rc'>Email or phone</label><input type='text' id='rc' autocomplete='email'><div class='two2'><div><label for='rw'>Who should help?</label><select id='rw'><option value='Carer'>Carer</option><option value='Family'>Family</option><option value='GP surgery'>GP surgery</option><option value='Council'>Council</option></select></div><div><label for='rt'>What do you need?</label><select id='rt'><option value='Repair or damp'>Repair or damp</option><option value='Care visit'>Care visit</option><option value='Medicines'>Medicines</option><option value='Feeling lonely'>Feeling lonely</option><option value='Something else'>Something else</option></select></div></div><label for='ru'>How urgent is it?</label><select id='ru'><option value='Not urgent'>Not urgent</option><option value='This week'>This week</option><option value='Today'>Today</option></select><label for='rm'>Tell us more</label><textarea id='rm' rows='4' maxlength='500'></textarea><label style='display:flex;gap:.6rem;align-items:center;font-weight:400'><input type='checkbox' id='ri' style='width:1.5rem;height:1.5rem;accent-color:var(--ac)'>Include my home health check result</label><p class='err' id='rErr' role='alert'></p><button class='btn' type='button' id='rSend'>Send request</button></div><div class='card'><h2>My requests</h2><div id='rList'></div></div></section>
+  <section id="links" hidden aria-labelledby="hL">
+    <div class="card"><h1 id="hL">Trusted help and wellness sites</h1>
+      <p>These links open in a new tab.</p><p><b>In an emergency call 999. For urgent advice that isn’t an emergency, call 111.</b></p></div>
+    <div class="links">
+      <a class="card lk" href="https://www.nhsapp.service.nhs.uk/login" target="_blank" rel="noopener noreferrer"><b>🩺 NHS App</b><span>Book appointments, order repeat prescriptions and view your records.</span><small>Log in to the NHS App<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.nhs.uk" target="_blank" rel="noopener noreferrer"><b>🏥 NHS website</b><span>Health A to Z, symptoms, medicines and local services.</span><small>Visit nhs.uk<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://111.nhs.uk" target="_blank" rel="noopener noreferrer"><b>📞 NHS 111 online</b><span>Not sure what help you need? Get urgent advice online.</span><small>Use NHS 111<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.nhs.uk/every-mind-matters/" target="_blank" rel="noopener noreferrer"><b>🌿 Every Mind Matters</b><span>Simple tips and a plan for your mental wellbeing.</span><small>Get your plan<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.carersuk.org" target="_blank" rel="noopener noreferrer"><b>🤝 Carers UK</b><span>Advice and community for unpaid carers.</span><small>Visit Carers UK<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.ageuk.org.uk" target="_blank" rel="noopener noreferrer"><b>🧓 Age UK</b><span>Support for staying well, safe and connected at home.</span><small>Visit Age UK<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.mind.org.uk" target="_blank" rel="noopener noreferrer"><b>💬 Mind</b><span>Mental health information and support.</span><small>Visit Mind<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.samaritans.org" target="_blank" rel="noopener noreferrer"><b>☎ Samaritans</b><span>Someone to talk to, any time, about anything.</span><small>Visit Samaritans<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.gov.uk/apply-needs-assessment-social-services" target="_blank" rel="noopener noreferrer"><b>🏠 Care needs assessment</b><span>Ask your council for help with care at home (GOV.UK).</span><small>Apply on GOV.UK<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+      <a class="card lk" href="https://www.citizensadvice.org.uk" target="_blank" rel="noopener noreferrer"><b>📑 Citizens Advice</b><span>Free advice on benefits, housing and bills.</span><small>Visit Citizens Advice<span class="sr"> (opens in a new tab)</span> ↗</small></a>
+    </div>
+  </section>
+</main>
+
+<dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeIntro">
+  <h2 id="welcomeTitle">Welcome to Homely</h2>
+  <p id="welcomeIntro">Sign in or create an account to sync your app data and keep your progress available across devices.</p>
+  <div id="welcomeChoices">
+    <div class="chips"><button class="btn" type="button" id="welcomeSignIn">Sign in</button><button class="btn o" type="button" id="welcomeSignUp">Create account</button></div>
+    <button class="btn o" type="button" id="welcomeGuest" style="margin-top:.7rem">Use as guest</button>
+  </div>
+  <div id="guestConfirm" hidden>
+    <p class="guest-warning" role="alert">Guest data is stored only in this browser on this device. Some data may not be saved across devices and may be lost if browser storage is cleared. Are you sure you want to continue without an account?</p>
+    <div class="chips"><button class="btn" type="button" id="guestContinue">Yes, continue as guest</button><button class="btn o" type="button" id="guestBack">Go back</button></div>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="sT">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sT">Settings</h2><button class="btn o" id="closeS" aria-label="Close settings">Close ✕</button></div>
+  <div class="sec"><fieldset><legend>Text size</legend><div class="chips" data-g="size"></div></fieldset></div>
+  <div class="sec"><fieldset><legend>Font</legend><div class="chips" data-g="font"></div></fieldset></div>
+  <div class="sec"><fieldset><legend>Reading help</legend><div class="chips" data-g="dys"></div>
+    <p class="meta">Dyslexia-friendly mode uses a spaced-out font, wider lines and a soft cream background.</p>
+    <div class="chips" style="margin-top:.4rem" data-g="motion"></div></fieldset></div>
+  <div class="sec"><fieldset><legend>Colour theme</legend><div class="chips" data-g="theme"></div></fieldset></div>
+  <div class="sec"><p class="meta" id="saveInfo">Changes are saved automatically and remembered next time you visit.</p><div class="chips"><button class="btn" id="saveS">Save changes</button><button class="btn o" id="resetS">Reset settings</button></div><p class="meta" id="saveStat" role="status"></p></div>
+</dialog>
+
+<dialog id="account" aria-labelledby="aT">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="aT">Your account</h2><button class="btn o" id="closeA" aria-label="Close account">Close ✕</button></div>
+  <div id="aBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="./supabase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('#toast');e.textContent=window.T?T(t):t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
+let user=null;
+
+/* ---------- Settings ---------- */
+const OPT={
+ size:[['Standard',1],['Large',1.2],['Extra large',1.4],['Huge',1.6]],
+ font:[['Rounded','nunito'],['Lexend','lexend'],['Atkinson','atkinson'],['Serif','serif'],['Monospace','mono']],
+ dys:[['Dyslexia-friendly: off','0'],['Dyslexia-friendly: on','1']],
+ motion:[['Animations on','1'],['Reduce motion','0']],
+ theme:[['Sage','sage','#5f9b7a'],['Blush','blush','#c9737f'],['Sky','sky','#4f8fc0'],['Lavender','lavender','#8470c4'],['Night','night','#7fc9a0'],['High contrast','contrast','#ffeb3b']]};
+const DEF={size:1,font:'nunito',dys:'0',motion:'1',theme:'sage',lang:(['cy','es','fr','pl'].find(l=>(navigator.language||'').startsWith(l))||'en')};
+let S={...DEF,...(ls.get('homely-settings')||{})};
+const skey=()=>'homely-settings'+(typeof user!=='undefined'&&user?':'+user.email:'');
+function loadSettings(){S={...DEF,...(ls.get(skey())||ls.get('homely-settings')||{})}}
+function applySettings(sync=true){
+  const r=document.documentElement;r.dataset.theme=S.theme;r.dataset.font=S.font;r.dataset.dys=S.dys;r.style.setProperty('--fs',S.size);document.body.dataset.motion=S.motion;
+  $$('#settings .chips[data-g]').forEach(g=>{const k=g.dataset.g;g.innerHTML=OPT[k].map(o=>`<button type="button" class="chip" data-v="${o[1]}" aria-pressed="${String(S[k])===String(o[1])}">${o[2]?`<span class="sw" style="background:${o[2]}"></span>`:''}${o[0]}</button>`).join('')});
+  if(user){if(sync)persistAccountData()}else ls.set(skey(),S);if(window.applyLang)applyLang();
+}
+$('#settings').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.parentElement.dataset.g;S[k]=k==='size'?+b.dataset.v:b.dataset.v;applySettings();$(`#settings [data-g=${k}] [data-v="${b.dataset.v}"]`).focus()});
+$('#resetS').onclick=()=>{S={...DEF};applySettings();toast('Settings reset')};
+$('#saveS').onclick=()=>{applySettings();$('#saveStat').textContent='Saved at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(user?' to your account.':' on this device. Sign in to keep them with your account.');toast(user?'Settings saved to your account':'Settings saved on this device');$('#settings').close()};
+$('#setBtn').onclick=()=>$('#settings').showModal();$('#closeS').onclick=()=>$('#settings').close();
+[$('#settings'),$('#account')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+/* ---------- Account ---------- */
+const supabaseConfig=window.HOMELY_SUPABASE_CONFIG||{};
+const authOriginIsSecure=()=>location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const authStorage={
+  getItem:key=>key.endsWith('-code-verifier')?localStorage.getItem(key):sessionStorage.getItem(key),
+  setItem:(key,value)=>key.endsWith('-code-verifier')?localStorage.setItem(key,value):sessionStorage.setItem(key,value),
+  removeItem:key=>key.endsWith('-code-verifier')?localStorage.removeItem(key):sessionStorage.removeItem(key)
+};
+const authClient=authOriginIsSecure()&&window.supabase&&supabaseConfig.url&&supabaseConfig.publishableKey
+  ?window.supabase.createClient(supabaseConfig.url,supabaseConfig.publishableKey,{auth:{storage:authStorage,autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}})
+  :null;
+let accountSyncQueue=Promise.resolve(),dataSyncConsentAt=null,passwordRecovery=false;
+const api={
+  signIn:(email,password)=>authClient.auth.signInWithPassword({email,password}),
+  signUp:(name,email,password,consentAt)=>authClient.auth.signUp({email,password,options:{data:{display_name:name,data_sync_consent_at:consentAt},emailRedirectTo:location.href.split(/[?#]/)[0]}}),
+  signOut:()=>authClient.auth.signOut(),
+  resetPassword:email=>authClient.auth.resetPasswordForEmail(email,{redirectTo:location.href.split(/[?#]/)[0]}),
+  updatePassword:password=>authClient.auth.updateUser({password}),
+  async load(userId){const {data,error}=await authClient.from('account_data').select('data,settings,data_sync_consent_at').eq('user_id',userId).maybeSingle();if(error)throw error;return data},
+  async save(userId,payload){const {error}=await authClient.from('account_data').upsert({user_id:userId,data:payload.data,settings:payload.settings,data_sync_consent_at:payload.consentAt,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error}
+};
+function reportAccountError(error){
+  console.error('Account operation failed',error);
+  const isDatabaseSetupError=error&&(String(error.code||'').startsWith('PGRST')||String(error.message||'').includes('account_data'));
+  const message=error&&error.status===429?'Too many attempts. Please wait a while and try again.':isDatabaseSetupError?'Account storage is unavailable. Check that the database setup script has been applied.':'We could not complete that account request. Check your details or try again.';
+  const target=$('#aErr');if(target&&$('#account').open)target.textContent=message;else toast('Account operation failed: '+message);
+}
+function persistAccountData(){
+  if(!user||!authClient||!data)return;
+  const userId=user.id;
+  const payload={data:JSON.parse(JSON.stringify(data)),settings:{...S},consentAt:dataSyncConsentAt||new Date().toISOString()};
+  const write=accountSyncQueue.then(()=>api.save(userId,payload));
+  accountSyncQueue=write.catch(error=>reportAccountError(error));
+  return write;
+}
+function showWelcomeGate(){
+  if(user||sessionStorage.getItem('homely-guest-confirmed')==='1')return;
+  $('#welcomeChoices').hidden=false;$('#guestConfirm').hidden=true;
+  if(!$('#welcome').open)$('#welcome').showModal();
+}
+function renderAccount(){
+  $('#acctBtn').textContent=user?'👤 '+(user.user_metadata&&user.user_metadata.display_name||user.email):'Sign in';
+  if(passwordRecovery){
+    $('#aBody').innerHTML=`<form id="recoveryForm"><p>Choose a new password with at least 12 characters.</p><label for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" minlength="12" required><p class="err" id="aErr" role="alert"></p><button class="btn" type="submit">Update password</button></form>`;
+  }else if(user){
+    $('#aBody').innerHTML=`<p>Signed in as <b>${esc(user.user_metadata&&user.user_metadata.display_name||user.email)}</b> (${esc(user.email)}).</p><p class="meta">Your app data, including wellbeing answers and help requests, syncs to your account database.</p><button class="btn" id="outBtn" style="margin-top:.8rem">Sign out</button>`;
+  }else if(!authOriginIsSecure()){
+    $('#aBody').innerHTML='<p class="err" role="alert">For secure account access, open this app from an HTTPS site or localhost rather than a file on your computer.</p>';
+  }else if(!authClient){
+    $('#aBody').innerHTML='<p class="err" role="alert">Account sign-in is not configured. Add your Supabase project URL and publishable key to <b>supabase-config.js</b>, then apply the database setup script.</p>';
+  }else{
+    $('#aBody').innerHTML=`<form id="authForm"><p class="meta">Use a verified email address. New accounts must verify their email before signing in. Use a unique password of at least 12 characters.</p><label for="an">Name (for new accounts)</label><input type="text" id="an" autocomplete="name" maxlength="80"><label for="ae">Email</label><input type="email" id="ae" autocomplete="email" required><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password" required><label style="display:flex;gap:.6rem;align-items:flex-start;font-weight:400"><input type="checkbox" id="syncConsent" required style="width:1.5rem;height:1.5rem;accent-color:var(--ac);flex:none">I understand my tasks, settings, wellbeing answers and help requests will sync to my account, and may include sensitive health information.</label><p class="err" id="aErr" role="alert"></p><div class="chips"><button class="btn" type="submit" data-auth-action="signin">Sign in</button><button class="btn o" type="submit" data-auth-action="signup">Create account</button></div><button class="btn o" type="button" id="forgotPassword" style="margin-top:.7rem">Forgot password?</button></form>`;
+  }
+}
+async function activateAccount(authUser){
+  let row;
+  try{row=await api.load(authUser.id)}catch(error){
+    try{const {error:signOutError}=await authClient.auth.signOut();if(signOutError)console.error('Could not clear the incomplete account session',signOutError)}
+    catch(signOutError){console.error('Could not clear the incomplete account session',signOutError)}
+    throw error;
+  }
+  if(row){data={...SEED(),...row.data};S={...DEF,...row.settings};dataSyncConsentAt=row.data_sync_consent_at;}
+  else{
+    data=ls.get('homely-data:guest')||ls.get('homely-data:'+authUser.email.toLowerCase())||SEED();
+    S={...DEF,...(ls.get('homely-settings:'+authUser.email.toLowerCase())||ls.get('homely-settings')||{})};
+    dataSyncConsentAt=authUser.user_metadata&&authUser.user_metadata.data_sync_consent_at||new Date().toISOString();
+  }
+  ensureStreakState();
+  user=authUser;applySettings(false);
+  if(!row)try{await persistAccountData()}catch(error){
+    user=null;
+    try{const {error:signOutError}=await authClient.auth.signOut();if(signOutError)console.error('Could not clear the incomplete account session',signOutError)}
+    catch(signOutError){console.error('Could not clear the incomplete account session',signOutError)}
+    throw error;
+  }
+  renderAll();renderAccount();
+}
+function clearAccount(){
+  user=null;dataSyncConsentAt=null;passwordRecovery=false;
+  sessionStorage.removeItem('homely-guest-confirmed');loadSettings();applySettings();loadData();renderAll();renderAccount();showWelcomeGate();
+}
+function openAccountDialog(focusId){renderAccount();if(!$('#account').open)$('#account').showModal();const target=$('#'+focusId);if(target)target.focus()}
+$('#acctBtn').onclick=()=>openAccountDialog('ae');$('#closeA').onclick=()=>$('#account').close();
+$('#welcomeSignIn').onclick=()=>openAccountDialog('ae');
+$('#welcomeSignUp').onclick=()=>openAccountDialog('an');
+$('#welcomeGuest').onclick=()=>{$('#welcomeChoices').hidden=true;$('#guestConfirm').hidden=false;$('#guestContinue').focus()};
+$('#guestBack').onclick=()=>{$('#guestConfirm').hidden=true;$('#welcomeChoices').hidden=false;$('#welcomeGuest').focus()};
+$('#guestContinue').onclick=()=>{sessionStorage.setItem('homely-guest-confirmed','1');$('#welcome').close()};
+$('#welcome').addEventListener('cancel',e=>e.preventDefault());
+$('#aBody').addEventListener('submit',async e=>{
+  if(e.target.id==='recoveryForm'){
+    e.preventDefault();const password=$('#newPassword').value;
+    if(password.length<12){$('#aErr').textContent='Use a password with at least 12 characters.';return}
+    try{const {error}=await api.updatePassword(password);if(error)throw error;passwordRecovery=false;const {error:signOutError}=await api.signOut();if(signOutError)throw signOutError;clearAccount();$('#account').close();toast('Password updated. Sign in with your new password.')}
+    catch(error){reportAccountError(error)}
+    return;
+  }
+  if(e.target.id!=='authForm')return;e.preventDefault();
+  const action=e.submitter&&e.submitter.dataset.authAction,email=$('#ae').value.trim(),password=$('#ap').value;
+  if(!$('#syncConsent').checked){$('#aErr').textContent='Please agree to account data syncing before continuing.';return}
+  if(action==='signup'&&password.length<12){$('#aErr').textContent='Use a unique password with at least 12 characters.';$('#ap').focus();return}
+  dataSyncConsentAt=new Date().toISOString();$('#aErr').textContent='';
+  try{
+    const result=action==='signup'?await api.signUp($('#an').value.trim(),email,password,dataSyncConsentAt):await api.signIn(email,password);
+    if(result.error)throw result.error;
+    if(action==='signup'&&!result.data.session){$('#aErr').textContent='Check your email for a verification link before signing in.';return}
+    await activateAccount(result.data.user);$('#account').close();sessionStorage.removeItem('homely-guest-confirmed');if($('#welcome').open)$('#welcome').close();toast('Signed in successfully');
+  }catch(error){reportAccountError(error)}
+});
+$('#aBody').addEventListener('click',async e=>{
+  if(e.target.id==='forgotPassword'){
+    const email=$('#ae').value.trim();if(!email){$('#aErr').textContent='Enter your email address first.';$('#ae').focus();return}
+    try{const {error}=await api.resetPassword(email);if(error)throw error;$('#aErr').textContent='If that address has an account, password reset instructions have been emailed.'}
+    catch(error){reportAccountError(error)}
+  }
+  if(e.target.id==='outBtn'){
+    try{await accountSyncQueue;const {error}=await api.signOut();if(error)throw error;clearAccount();$('#account').close();toast('Signed out')}
+    catch(error){reportAccountError(error)}
+  }
+});
+if(authClient){
+  authClient.auth.onAuthStateChange(event=>{
+    if(event==='PASSWORD_RECOVERY'){passwordRecovery=true;renderAccount();if(!$('#account').open)$('#account').showModal()}
+    if(event==='SIGNED_OUT'&&user)clearAccount();
+  });
+  authClient.auth.getSession().then(async({data:sessionData,error})=>{
+    if(error){reportAccountError(error);showWelcomeGate();return}
+    if(sessionData.session)try{await activateAccount(sessionData.session.user)}catch(loadError){reportAccountError(loadError);showWelcomeGate()}
+    else showWelcomeGate();
+  }).catch(error=>{reportAccountError(error);showWelcomeGate()});
+}
+
+/* ---------- Data ---------- */
+const ROOMS=['Kitchen','Living room','Bedroom','Bathroom','Garden','Safety','Whole home'];
+$('#tr').innerHTML=ROOMS.map(r=>`<option value="${r}">${r}</option>`).join('');
+const STREAK_GOAL=30;
+const SEED=()=>({xp:0,done:0,nid:7,taskLogDates:[],bestStreak:0,streakRewardUnlocked:false,tasks:[
+ {id:1,t:'Open windows for 10 minutes',r:'Whole home',p:10,w:'Me',d:false},
+ {id:2,t:'Wash up and wipe worktops',r:'Kitchen',p:20,w:'Me',d:false},
+ {id:3,t:'Test the smoke alarm',r:'Safety',p:30,w:'Family',d:false},
+ {id:4,t:'Change bedding',r:'Bedroom',p:30,w:'Carer',d:false},
+ {id:5,t:'Water the plants',r:'Living room',p:10,w:'Me',d:false},
+ {id:6,t:'Take the bins out',r:'Garden',p:20,w:'Me',d:false}],survey:null});
+let data;
+function localDateKey(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
+function shiftLocalDateKey(key,days){const [year,month,day]=key.split('-').map(Number);const date=new Date(year,month-1,day);date.setDate(date.getDate()+days);return localDateKey(date)}
+function calculateBestTaskStreak(dates){
+  const sorted=[...new Set(dates)].sort();let best=0,run=0,previous=null;
+  sorted.forEach(day=>{run=previous&&day===shiftLocalDateKey(previous,1)?run+1:1;best=Math.max(best,run);previous=day});
+  return best;
+}
+function ensureStreakState(){
+  if(!Array.isArray(data.taskLogDates))data.taskLogDates=[];
+  data.taskLogDates=[...new Set(data.taskLogDates.filter(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&localDateKey(new Date(day+'T12:00:00'))===day))].sort();
+  const savedBest=Number.isFinite(data.bestStreak)?Math.max(0,Math.floor(data.bestStreak)):0;
+  data.bestStreak=Math.max(savedBest,calculateBestTaskStreak(data.taskLogDates));
+  data.streakRewardUnlocked=Boolean(data.streakRewardUnlocked)||data.bestStreak>=STREAK_GOAL;
+}
+function loadData(){data=ls.get('homely-data:guest')||SEED();ensureStreakState()}
+const save=()=>{if(user)persistAccountData();else ls.set('homely-data:guest',data)};
+const TITLES=['Home starter','Tidy beginner','Cosy keeper','Comfort captain','Wellness warden','Home hero'];
+const BADGES=[[1,'First tick'],[5,'Five done'],[15,'Fifteen done'],[40,'Home hero']];
+const lvlOf=x=>Math.floor(x/100);
+
+/* ---------- Tasks ---------- */
+function renderTasks(){
+  const L=lvlOf(data.xp);
+  $('#hello').textContent=user?'Hello, '+(user.user_metadata&&user.user_metadata.display_name||user.email):'Hello – sign in to save your progress to an account';
+  $('#lv').textContent=L+1;$('#lvName').textContent='Level '+(L+1)+' · '+TITLES[Math.min(L,TITLES.length-1)];
+  const pct=data.xp%100,b=$('#xpBar');b.setAttribute('aria-valuenow',pct);b.firstElementChild.style.width=pct+'%';
+  $('#xpTxt').textContent=data.xp+' points · '+(100-pct)+' to next level';
+  $('#badges').innerHTML=BADGES.map(([n,l])=>`<span class="bdg ${data.done>=n?'on':''}">${data.done>=n?'★ ':'🔒 '}${l}</span>`).join('');
+  $('#list').innerHTML=data.tasks.map(t=>`<li class="${t.d?'done':''}"><input type="checkbox" id="c${t.id}" data-id="${t.id}" ${t.d?'checked':''}><label for="c${t.id}" class="tx" style="margin:0;font-weight:400"><span class="tx-in">${esc(t.t)}</span><span class="meta">${esc(t.r)} · ${esc(t.w)}</span></label><button class="un" data-un="${t.id}" aria-label="Undo crossing off ${esc(t.t)}">✕</button><button class="rm" data-rm="${t.id}" aria-label="Delete ${esc(t.t)}">🗑</button></li>`).join('');
+  $('#empty').hidden=data.tasks.length>0;
+  $('#clearDone').disabled=!data.tasks.some(t=>t.d);
+}
+function currentTaskStreak(){
+  const dates=new Set(data.taskLogDates),today=localDateKey();
+  let day=dates.has(today)?today:shiftLocalDateKey(today,-1),streak=0;
+  while(dates.has(day)){streak++;day=shiftLocalDateKey(day,-1)}
+  return streak;
+}
+function recordTaskLog(){
+  const today=localDateKey();
+  if(data.taskLogDates.includes(today))return false;
+  data.taskLogDates.push(today);data.taskLogDates.sort();
+  data.bestStreak=Math.max(data.bestStreak,calculateBestTaskStreak(data.taskLogDates));
+  if(data.bestStreak>=STREAK_GOAL)data.streakRewardUnlocked=true;
+  return true;
+}
+function renderStreak(){
+  ensureStreakState();
+  const current=currentTaskStreak(),progress=Math.min(current,STREAK_GOAL),daysLeft=Math.max(0,STREAK_GOAL-current);
+  $('#currentStreak').textContent=current;
+  $('#streakLabel').textContent=T((current===1?'§ day in a row':'§ days in a row').replace('§',current));
+  $('#streakBar').setAttribute('aria-valuenow',progress);
+  $('#streakBar').firstElementChild.style.width=(progress/STREAK_GOAL*100)+'%';
+  $('#streakProgressText').textContent=current>=STREAK_GOAL?T('Reward milestone reached'):T('§ days to reward milestone'.replace('§',daysLeft));
+  $('#bestStreak').textContent=T('Your longest streak: § days'.replace('§',data.bestStreak));
+  $('#bestStreak').classList.toggle('on',data.bestStreak>=STREAK_GOAL);
+  const week=[];
+  for(let offset=-6;offset<=0;offset++){
+    const date=new Date();date.setDate(date.getDate()+offset);
+    const logged=data.taskLogDates.includes(localDateKey(date));
+    const weekday=date.toLocaleDateString(document.documentElement.lang,{weekday:'short'});
+    const dayLabel=date.toLocaleDateString(document.documentElement.lang,{day:'numeric'});
+    week.push(`<div class="streak-day" aria-label="${esc(weekday)} ${esc(dayLabel)}: ${T(logged?'Task logged':'No task logged')}"><span>${esc(weekday)}</span><span class="bdg ${logged?'on':''}" aria-hidden="true">${logged?'✓':'–'}</span><span class="meta">${esc(dayLabel)}</span></div>`);
+  }
+  $('#streakWeek').innerHTML=week.join('');
+  $('#streakReward').innerHTML=data.streakRewardUnlocked
+    ?`<h2>${T('30-day reward milestone')}</h2><p>${T('Carer-hiring discount offer coming soon. No active offer or redemption code is available yet.')}</p><span class="bdg on">${T('Milestone reached')}</span>`
+    :`<h2>${T('Discount offer coming soon')}</h2><p>${T('Complete at least one task per day for 30 consecutive days to reach the reward milestone. No active offer or redemption code is available yet.')}</p>`;
+}
+/* the strike-through lives on the label text */
+const st=document.createElement('style');st.textContent='.paper label.tx{display:block}';document.head.appendChild(st);
+function setDone(id,v){
+  const t=data.tasks.find(x=>x.id==id);if(!t||t.d===v)return;const before=lvlOf(data.xp);
+  t.d=v;data.xp=Math.max(0,data.xp+(v?t.p:-t.p));data.done=Math.max(0,data.done+(v?1:-1));if(v)recordTaskLog();save();renderTasks();renderStreak();
+  const c=$(`#c${id}`)||0;
+  if(v){const a=lvlOf(data.xp);toast(a>before?'🎉 Level up! You are now level '+(a+1):'+'+t.p+' points – nicely done!')}else toast('Undone (−'+t.p+' points)');
+  (v?$(`[data-id="${id}"]`):$(`[data-id="${id}"]`))?.focus();
+}
+$('#list').addEventListener('change',e=>{if(e.target.dataset.id)setDone(e.target.dataset.id,e.target.checked)});
+$('#list').addEventListener('click',e=>{
+  if(e.target.dataset.un){setDone(e.target.dataset.un,false)}
+  if(e.target.dataset.rm){const i=data.tasks.findIndex(x=>x.id==e.target.dataset.rm);const t=data.tasks[i];if(t.d){data.xp=Math.max(0,data.xp-t.p);data.done=Math.max(0,data.done-1)}data.tasks.splice(i,1);save();renderTasks();toast('Task deleted');$('#tn').focus()}});
+const doAdd=()=>{const v=$('#tn').value.trim();if(!v){$('#tErr').textContent='Type a task first, for example “Dust the shelves”.';$('#tn').focus();return}
+  $('#tErr').textContent='';addTask(v,$('#tr').value,+$('#tp').value,$('#tw').value);$('#tn').value='';$('#tn').focus();toast('Added to your list')};
+$('#tn').addEventListener('input',()=>{if($('#tn').value.trim())$('#tErr').textContent=''});
+$('#addBtn').onclick=doAdd;
+$('#addF').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tn'){e.preventDefault();doAdd()}});
+function addTask(t,r,p,w){const id=data.nid=Math.max(data.nid||0,0,...data.tasks.map(x=>x.id))+1;data.tasks.unshift({id,t,r,p,w:w||'Me',d:false});save();renderTasks();const li=document.getElementById('c'+id)?.closest('li');if(li){li.classList.add('new');li.scrollIntoView({behavior:'smooth',block:'center'})}}
+$('#clearDone').onclick=()=>{const n=data.tasks.filter(t=>t.d).length;data.tasks=data.tasks.filter(t=>!t.d);save();renderTasks();toast(n?n+' crossed-off task'+(n>1?'s':'')+' cleared':'Nothing to clear')};
+
+/* ---------- Survey ---------- */
+const SC=['No','A little','In between','Mostly','Yes'];
+let Q=[];const QB=[
+ ['Air & damp','My home feels fresh, with no damp or mould.','Open windows daily, wipe condensation and check for damp patches.','Whole home'],
+ ['Air & damp','I can open windows and ventilate when I need to.','Ventilate for 10 minutes each day.','Whole home'],
+ ['Warmth & light','My home stays comfortably warm in cold weather.','Check heating, close curtains at dusk and seal draughts.','Living room'],
+ ['Warmth & light','Rooms have enough light to see and move around safely.','Replace dim bulbs and keep curtains open by day.','Whole home'],
+ ['Safety & mobility','I can move around without trips, clutter or steep steps.','Clear walkways and tuck away loose cables.','Safety'],
+ ['Safety & mobility','Smoke alarms work and I know what to do in an emergency.','Test smoke alarms and check emergency numbers are visible.','Safety'],
+ ['Cleanliness & calm','Kitchen and bathroom are clean and easy to keep that way.','Wipe surfaces and sort out the fridge.','Kitchen'],
+ ['Cleanliness & calm','My home feels calm, and I have people I can call on for help.','Plan one call or visit with a friend, family member or carer.','Whole home'],
+ ['Air & damp','Steam from cooking and showers clears quickly.','Use extractor fans and open a window while cooking or showering.','Kitchen'],
+ ['Air & damp','My bedding and clothes feel dry and smell fresh.','Dry washing in a ventilated room and air the bedroom daily.','Bedroom'],
+ ['Warmth & light','I can control my heating and afford to keep warm.','Check heating settings and ask about help with energy bills.','Living room'],
+ ['Warmth & light','My bedroom is a comfortable temperature for sleeping.','Adjust bedding layers and keep the bedroom door closed at night.','Bedroom'],
+ ['Safety & mobility','Stairs and the bathroom feel safe, with grab rails where I need them.','Check stair lighting and ask about grab rails or home adaptations.','Bathroom'],
+ ['Safety & mobility','I can reach everyday things without climbing or stretching.','Move everyday items to waist height.','Kitchen'],
+ ['Cleanliness & calm','Rubbish, recycling and laundry do not pile up.','Take out the rubbish and start one load of laundry.','Whole home'],
+ ['Cleanliness & calm','I have a comfortable place to rest and relax.','Tidy one seat or corner so you have a calm place to rest.','Living room']];
+function renderSurvey(){Q=data.qset.ids.map(i=>QB[i]);$('#sf').innerHTML=Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[1]}</legend><div class="opts">${SC.map((s,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${s}</span></label>`).join('')}</div></fieldset>`).join('')+'<p class="err" id="sErr" role="alert"></p><button class="btn" type="button" id="seeRes">See my result</button><p class="meta" id="qInfo"></p>';
+  const h=Math.max(1,Math.ceil((data.qset.at+864e5-Date.now())/36e5));$('#qInfo').textContent='Questions change automatically every 24 hours. Next change in about '+h+' hour'+(h>1?'s':'')+'.';$('#result').hidden=!data.survey}
+$('#sf').addEventListener('click',e=>{if(e.target.id!=='seeRes')return;const a=Q.map((_,i)=>{const c=$(`input[name=q${i}]:checked`);return c?+c.value:null});
+  const miss=a.indexOf(null);if(miss>-1){$('#sErr').textContent='Please answer question '+(miss+1)+'.';$(`input[name=q${miss}]`).focus();return}
+  $('#sErr').textContent='';data.survey={a,date:new Date().toLocaleDateString('en-GB')};save();showResult();$('#result').scrollIntoView({behavior:document.body.dataset.motion==='0'||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+function showResult(){
+  const s=data.survey;if(!s)return;const cats={};Q.forEach((q,i)=>{(cats[q[0]]??={s:0,n:0,tip:q[2],room:q[3],w:9});cats[q[0]].s+=s.a[i];cats[q[0]].n++});
+  const total=Math.round(s.a.reduce((x,y)=>x+y,0)/(Q.length*4)*100);
+  const band=total>=80?['Thriving','Your home is supporting your health well. Keep up the routine.']:total>=60?['Healthy','A good base – a few small jobs will make it even better.']:total>=40?['Needs attention','Some areas are holding your wellbeing back. Start with the lowest area below.']:['Needs support','Your home may be affecting your health. Consider asking family, a carer or your GP or council for help.'];
+  const arr=Object.entries(cats).map(([k,v])=>({k,p:Math.round(v.s/(v.n*4)*100),...v})).sort((x,y)=>x.p-y.p);
+  $('#result').hidden=false;
+  $('#result').innerHTML=`<h2>${band[0]} · ${total}%</h2><p>${band[1]}</p><p class="meta">Last checked ${s.date}</p><div class="res">${arr.map(c=>`<div><b>${c.k}</b> – ${c.p}%<div class="bar" role="progressbar" aria-label="${c.k}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.p}"><i style="width:${c.p}%"></i></div></div>`).join('')}</div>
+  <div class="sec"><h3>Suggested next step: ${arr[0].k}</h3><p>${arr[0].tip}</p><button class="btn" id="addSug" style="margin-top:.5rem">Add this to my tasks</button></div>`;
+  $('#addSug').onclick=()=>{addTask(arr[0].tip.split('.')[0],arr[0].room,20,'Me');toast('Added to your task list');};
+}
+const CATS=['Air & damp','Warmth & light','Safety & mobility','Cleanliness & calm'];
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function setSurveyExpanded(open){const panel=$('#surveyPanel'),button=$('#surveyToggle');panel.classList.toggle('is-open',open);panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));button.setAttribute('aria-expanded',String(open));button.textContent=open?'Hide survey':'Do survey'}
+$('#surveyToggle').addEventListener('click',()=>setSurveyExpanded($('#surveyToggle').getAttribute('aria-expanded')!=='true'));
+function newSet(manual){data.qset={ids:shuf(CATS.flatMap(c=>shuf(QB.map((q,i)=>i).filter(i=>QB[i][0]===c)).slice(0,2))),at:Date.now()};data.survey=null;save();renderSurvey();if(manual){setSurveyExpanded(true);toast('New questions ready');$('#sf').scrollIntoView({behavior:'smooth',block:'start'})}}
+function ensureSet(){if(data.survey&&Array.isArray(data.survey.a)&&!data.qset)data.survey=null;if(!data.qset||Date.now()-data.qset.at>864e5){newSet(false);return true}return false}
+$('#newQ').addEventListener('click',()=>newSet(true));
+
+/* ---------- Tabs & init ---------- */
+$('.tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(t==='tasks')ensureSet();if(t==='streak')renderStreak();$$('main>section').forEach(s=>s.hidden=!(s.id===t||(t==='tasks'&&s.id==='survey')));$$('.tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+function renderAll(){renderTasks();renderStreak();renderReq();if(data.survey){data.survey=null;data.qset=null}if(!ensureSet())renderSurvey();if(data.survey)showResult();renderAccount()}
+/* ---- Help requests ---- */
+const homeScore=()=>data.survey?Math.round(data.survey.a.reduce((x,y)=>x+y,0)/(Q.length*4)*100):null;
+function renderReq(){
+ $('#rList').innerHTML=(data.reqs||[]).map(r=>`<article class='req'><div><b>${esc(r.t)}</b> <span class='bdg on'>${esc(r.w)}</span> <span class='bdg on'>${esc(r.u)}</span></div><p>${esc(r.m).split('\n').join('<br>')}</p><span class='meta'>${esc(r.d)}</span><div class='chips' style='margin-top:.4rem'><a class='btn o' target='_blank' rel='noopener noreferrer' style='text-decoration:none;display:inline-flex;align-items:center' href='mailto:?subject=${encodeURIComponent('Help request: '+r.t)}&amp;body=${encodeURIComponent([r.m,'','From: '+r.n+' ('+r.c+')','For: '+r.w,'Urgency: '+r.u].join('\n'))}'>Email this request</a><button class='btn o' data-delr='${r.id}'>Delete</button></div></article>`).join('')||'<p class="meta">No requests yet.</p>'}
+$('#rSend').onclick=()=>{
+ const n=$('#rn').value.trim(),c=$('#rc').value.trim(),m=$('#rm').value.trim(),inc=$('#ri').checked,sc=homeScore();
+ const e=!n?['rn','Please enter your name.']:!c?['rc','Please enter an email address or phone number.']:m.length<5?['rm','Please tell us a little about what you need.']:(inc&&sc===null)?['ri','Complete the home health check first, or untick the box.']:null;
+ if(e){$('#rErr').textContent=T(e[1]);$('#'+e[0]).focus();return}
+ $('#rErr').textContent='';
+ (data.reqs=data.reqs||[]).unshift({id:Date.now(),n,c,w:$('#rw').value,t:$('#rt').value,u:$('#ru').value,m:inc?m+'\n\nHome health check: '+sc+'%':m,d:new Date().toLocaleString('en-GB')});
+ save();renderReq();$('#rm').value='';$('#ri').checked=false;toast('Request saved on this device')};
+$('#rList').addEventListener('click',e=>{if(e.target.dataset.delr){data.reqs=data.reqs.filter(r=>r.id!=e.target.dataset.delr);save();renderReq();toast('Request deleted')}});
+
+/* ---- Languages (UI labels; survey questions stay in English) ---- */
+const LANGS=[['en','English'],['cy','Cymraeg'],['es','Español'],['fr','Français'],['pl','Polski']];
+const TR=[
+['Sign in','Mewngofnodi','Iniciar sesión','Se connecter','Zaloguj się'],
+['⚙ Settings','⚙ Gosodiadau','⚙ Ajustes','⚙ Paramètres','⚙ Ustawienia'],
+['My home','Fy nghartref','Mi hogar','Mon domicile','Mój dom'],
+['Streak','Streic','Racha','Série','Seria'],
+['Daily task streak','Streic tasgau dyddiol','Racha diaria de tareas','Série quotidienne de tâches','Codzienna seria zadań'],
+['Complete at least one task each local calendar day to keep your streak. Each date is recorded once when you mark a task complete.','Cwblhewch o leiaf un dasg bob diwrnod calendr lleol i gadw eich streic. Cofnodir pob dyddiad unwaith pan fyddwch yn marcio tasg yn gyflawn.','Completa al menos una tarea cada día natural local para mantener la racha. Cada fecha se registra una sola vez al marcar una tarea como completada.','Terminez au moins une tâche chaque jour calendaire local pour conserver votre série. Chaque date est enregistrée une seule fois lorsque vous marquez une tâche comme terminée.','Wykonaj co najmniej jedno zadanie każdego lokalnego dnia kalendarzowego, aby utrzymać serię. Każda data jest zapisywana raz po oznaczeniu zadania jako wykonanego.'],
+['Progress to 30-day reward milestone','Post cynnydd at wobr ar ôl 30 diwrnod','Progreso hacia la recompensa de 30 días','Progression vers la récompense des 30 jours','Postęp do nagrody za 30 dni'],
+['§ day in a row','§ diwrnod yn olynol','§ día seguido','§ jour d’affilée','§ dzień z rzędu'],['§ days in a row','§ diwrnod yn olynol','§ días seguidos','§ jours d’affilée','§ dni z rzędu'],
+['§ days to reward milestone','§ diwrnod tan y wobr','§ días para la recompensa','§ jours avant la récompense','§ dni do nagrody'],['Your longest streak: § days','Eich streic hiraf: § diwrnod','Tu racha más larga: § días','Votre plus longue série : § jours','Najdłuższa seria: § dni'],
+['Last 7 days','Y 7 diwrnod diwethaf','Últimos 7 días','7 derniers jours','Ostatnie 7 dni'],['Task logged','Tasg wedi’i chofnodi','Tarea registrada','Tâche enregistrée','Zadanie zapisane'],['No task logged','Dim tasg wedi’i chofnodi','Ninguna tarea registrada','Aucune tâche enregistrée','Brak zapisanego zadania'],
+['Discount offer coming soon','Cynnig disgownt ar ddod','Oferta de descuento próximamente','Offre de réduction bientôt disponible','Oferta rabatowa już wkrótce'],
+['Complete at least one task per day for 30 consecutive days to reach the reward milestone. No active offer or redemption code is available yet.','Cwblhewch o leiaf un dasg y dydd am 30 diwrnod yn olynol i gyrraedd y garreg filltir wobr. Nid oes cynnig gweithredol na chod adbrynu ar gael eto.','Completa al menos una tarea al día durante 30 días seguidos para alcanzar la recompensa. Aún no hay una oferta activa ni un código de canje.','Terminez au moins une tâche par jour pendant 30 jours consécutifs pour atteindre la récompense. Aucune offre active ni code de réduction n’est disponible pour le moment.','Wykonuj co najmniej jedno zadanie dziennie przez 30 kolejnych dni, aby osiągnąć próg nagrody. Nie ma jeszcze aktywnej oferty ani kodu rabatowego.'],
+['30-day reward milestone','Kamreg garreg filltir 30 diwrnod','Recompensa por 30 días','Récompense des 30 jours','Nagroda za 30 dni'],
+['Carer-hiring discount offer coming soon. No active offer or redemption code is available yet.','Cynnig disgownt ar gyfer llogi gofalwr ar ddod. Nid oes cynnig gweithredol na chod adbrynu ar gael eto.','Próximamente habrá un descuento para contratar a un cuidador. Aún no hay una oferta activa ni un código de canje.','Une réduction pour l’embauche d’un aidant sera bientôt proposée. Aucune offre active ni code de réduction n’est disponible pour le moment.','Wkrótce pojawi się rabat na wynajęcie opiekuna. Nie ma jeszcze aktywnej oferty ani kodu rabatowego.'],
+['Milestone reached','Cyrhaeddwyd y garreg filltir','Hito alcanzado','Étape atteinte','Osiągnięto cel'],
+['Get help','Cael help','Pedir ayuda','Demander de l’aide','Poproś o pomoc'],
+['Helpful links','Dolenni defnyddiol','Enlaces útiles','Liens utiles','Przydatne linki'],
+['Little jobs, big difference','Swyddi bach, gwahaniaeth mawr','Pequeñas tareas, gran diferencia','Petites tâches, grande différence','Małe zadania, wielka różnica'],
+['Hello – sign in to save your progress to an account','Helo – mewngofnodwch i gadw eich cynnydd','Hola: inicia sesión para guardar tu progreso','Bonjour – connectez-vous pour enregistrer votre progression','Cześć – zaloguj się, aby zapisać postępy'],
+['Hello, §','Helo, §','Hola, §','Bonjour §','Cześć, §'],
+['Level §','Lefel §','Nivel §','Niveau §','Poziom §'],
+['Home starter','Dechreuwr cartref','Principiante del hogar','Débutant du foyer','Początkujący w domu'],
+['Tidy beginner','Dechreuwr taclus','Aprendiz ordenado','Apprenti rangement','Początkujący porządkowicz'],
+['Cosy keeper','Ceidwad clyd','Guardián del confort','Gardien du confort','Strażnik przytulności'],
+['Comfort captain','Capten cysur','Capitán del confort','Capitaine du confort','Kapitan komfortu'],
+['Wellness warden','Warden lles','Guardián del bienestar','Gardien du bien-être','Strażnik dobrostanu'],
+['Home hero','Arwr y cartref','Héroe del hogar','Héros du foyer','Bohater domu'],
+['§ points','§ pwynt','§ puntos','§ points','§ pkt'],
+['§ to next level','§ i’r lefel nesaf','§ para el siguiente nivel','§ avant le niveau suivant','§ do następnego poziomu'],
+['First tick','Y tic cyntaf','Primer visto','Premier coche','Pierwszy ptaszek'],
+['Five done','Pump wedi’u gwneud','Cinco hechas','Cinq faites','Pięć gotowe'],
+['Fifteen done','Pymtheg wedi’u gwneud','Quince hechas','Quinze faites','Piętnaście gotowe'],
+['Add a task','Ychwanegu tasg','Añadir una tarea','Ajouter une tâche','Dodaj zadanie'],
+['What needs doing?','Beth sydd angen ei wneud?','¿Qué hay que hacer?','Que faut-il faire ?','Co trzeba zrobić?'],
+['e.g. Wipe kitchen worktops','e.e. Sychu arwynebau’r gegin','p. ej. Limpiar la encimera','ex. Essuyer les plans de travail','np. Przetrzeć blaty w kuchni'],
+['Room','Ystafell','Habitación','Pièce','Pomieszczenie'],
+['Task size','Maint y dasg','Tamaño de la tarea','Taille de la tâche','Rozmiar zadania'],
+['Quick job','Swydd gyflym','Tarea rápida','Tâche rapide','Szybkie zadanie'],
+['Medium job','Swydd ganolig','Tarea media','Tâche moyenne','Średnie zadanie'],
+['Big job','Swydd fawr','Tarea grande','Grande tâche','Duże zadanie'],
+['Who’s doing it?','Pwy sy’n ei wneud?','¿Quién lo hace?','Qui s’en occupe ?','Kto to zrobi?'],
+['Me','Fi','Yo','Moi','Ja'],['Family','Teulu','Familia','Famille','Rodzina'],['Carer','Gofalwr','Cuidador','Aidant','Opiekun'],
+['Kitchen','Cegin','Cocina','Cuisine','Kuchnia'],['Living room','Ystafell fyw','Salón','Salon','Pokój dzienny'],['Bedroom','Ystafell wely','Dormitorio','Chambre','Sypialnia'],['Bathroom','Ystafell ymolchi','Baño','Salle de bain','Łazienka'],['Garden','Gardd','Jardín','Jardin','Ogród'],['Safety','Diogelwch','Seguridad','Sécurité','Bezpieczeństwo'],['Whole home','Y cartref cyfan','Toda la casa','Toute la maison','Cały dom'],
+['Type a task first, for example “Dust the shelves”.','Teipiwch dasg yn gyntaf, e.e. “Tynnu llwch oddi ar y silffoedd”.','Escribe primero una tarea, por ejemplo “Quitar el polvo de las estanterías”.','Saisissez d’abord une tâche, par exemple « Épousseter les étagères ».','Najpierw wpisz zadanie, np. „Odkurzyć półki”.'],
+['Add to my list','Ychwanegu at fy rhestr','Añadir a mi lista','Ajouter à ma liste','Dodaj do mojej listy'],
+['To do','I’w wneud','Por hacer','À faire','Do zrobienia'],
+['Nothing here yet – add your first task.','Dim yma eto – ychwanegwch eich tasg gyntaf.','Aún no hay nada: añade tu primera tarea.','Rien pour l’instant – ajoutez votre première tâche.','Na razie pusto – dodaj pierwsze zadanie.'],
+['Clear crossed-off tasks','Clirio tasgau wedi’u croesi','Borrar tareas tachadas','Effacer les tâches barrées','Wyczyść skreślone zadania'],
+['Undo crossing off §','Dadwneud croesi §','Deshacer tachado de §','Annuler le barrage de §','Cofnij skreślenie: §'],
+['Delete §','Dileu §','Eliminar §','Supprimer §','Usuń: §'],
+['Is your home keeping you well?','A yw eich cartref yn eich cadw’n iach?','¿Tu hogar cuida de tu salud?','Votre logement vous garde-t-il en bonne santé ?','Czy Twój dom sprzyja zdrowiu?'],
+['No','Na','No','Non','Nie'],['A little','Ychydig','Un poco','Un peu','Trochę'],['In between','Rhywle yn y canol','A medias','Entre les deux','Pół na pół'],['Mostly','Gan amlaf','Casi siempre','Plutôt oui','Przeważnie'],['Yes','Ydy','Sí','Oui','Tak'],
+['See my result','Gweld fy nghanlyniad','Ver mi resultado','Voir mon résultat','Zobacz wynik'],
+['🔄 New questions','🔄 Cwestiynau newydd','🔄 Preguntas nuevas','🔄 Nouvelles questions','🔄 Nowe pytania'],
+['Do survey','Cwblhau’r arolwg','Hacer la encuesta','Répondre au questionnaire','Wypełnij ankietę'],['Hide survey','Cuddio’r arolwg','Ocultar la encuesta','Masquer le questionnaire','Ukryj ankietę'],
+['Please answer question §.','Atebwch gwestiwn §.','Responde a la pregunta §.','Veuillez répondre à la question §.','Odpowiedz na pytanie §.'],
+['Questions change automatically every 24 hours. Next change in about § hour.','Mae’r cwestiynau’n newid bob 24 awr. Y newid nesaf ymhen tua § awr.','Las preguntas cambian cada 24 horas. Próximo cambio en unas § h.','Les questions changent toutes les 24 heures. Prochain changement dans environ § h.','Pytania zmieniają się co 24 godziny. Następna zmiana za około § godz.'],
+['Questions change automatically every 24 hours. Next change in about § hours.','Mae’r cwestiynau’n newid bob 24 awr. Y newid nesaf ymhen tua § awr.','Las preguntas cambian cada 24 horas. Próximo cambio en unas § h.','Les questions changent toutes les 24 heures. Prochain changement dans environ § h.','Pytania zmieniają się co 24 godziny. Następna zmiana za około § godz.'],
+['New questions ready','Cwestiynau newydd yn barod','Preguntas nuevas listas','Nouvelles questions prêtes','Nowe pytania gotowe'],
+['Thriving','Ffynnu','Floreciente','Épanoui','Bardzo dobrze'],['Healthy','Iach','Saludable','Sain','Zdrowo'],['Needs attention','Angen sylw','Necesita atención','À surveiller','Wymaga uwagi'],['Needs support','Angen cymorth','Necesita apoyo','Besoin d’aide','Potrzebne wsparcie'],
+['Last checked §','Gwiriwyd ddiwethaf §','Última revisión: §','Dernière vérification : §','Ostatnio sprawdzono: §'],
+['Suggested next step: §','Cam nesaf awgrymedig: §','Siguiente paso sugerido: §','Prochaine étape suggérée : §','Sugerowany kolejny krok: §'],
+['Add this to my tasks','Ychwanegu hwn at fy nhasgau','Añadir esto a mis tareas','Ajouter à mes tâches','Dodaj to do moich zadań'],
+['Added to your task list','Wedi’i ychwanegu at eich rhestr','Añadido a tu lista de tareas','Ajouté à votre liste','Dodano do listy zadań'],
+['Air & damp','Aer a lleithder','Aire y humedad','Air et humidité','Powietrze i wilgoć'],['Warmth & light','Cynhesrwydd a golau','Calor y luz','Chaleur et lumière','Ciepło i światło'],['Safety & mobility','Diogelwch a symudedd','Seguridad y movilidad','Sécurité et mobilité','Bezpieczeństwo i mobilność'],['Cleanliness & calm','Glendid a thawelwch','Limpieza y calma','Propreté et calme','Czystość i spokój'],
+['Trusted help and wellness sites','Gwefannau cymorth a lles dibynadwy','Sitios de ayuda y bienestar de confianza','Sites d’aide et de bien-être fiables','Zaufane strony o pomocy i zdrowiu'],
+['These links open in a new tab.','Mae’r dolenni’n agor mewn tab newydd.','Los enlaces se abren en una pestaña nueva.','Les liens s’ouvrent dans un nouvel onglet.','Linki otwierają się w nowej karcie.'],
+['In an emergency call 999. For urgent advice that isn’t an emergency, call 111.','Mewn argyfwng ffoniwch 999. Am gyngor brys nad yw’n argyfwng, ffoniwch 111.','En una emergencia llama al 999. Para consejo urgente que no sea una emergencia, llama al 111.','En cas d’urgence, appelez le 999. Pour un avis urgent sans danger immédiat, appelez le 111.','W nagłym wypadku zadzwoń pod 999. Po pilną poradę (bez zagrożenia życia) zadzwoń pod 111.'],
+['Open website','Agor y wefan','Abrir sitio web','Ouvrir le site','Otwórz stronę'],
+['(opens in a new tab)','(yn agor mewn tab newydd)','(se abre en una pestaña nueva)','(s’ouvre dans un nouvel onglet)','(otwiera się w nowej karcie)'],
+['Settings','Gosodiadau','Ajustes','Paramètres','Ustawienia'],['Close ✕','Cau ✕','Cerrar ✕','Fermer ✕','Zamknij ✕'],['Close settings','Cau’r gosodiadau','Cerrar ajustes','Fermer les paramètres','Zamknij ustawienia'],
+['Text size','Maint y testun','Tamaño del texto','Taille du texte','Rozmiar tekstu'],['Font','Ffont','Fuente','Police','Czcionka'],['Reading help','Cymorth darllen','Ayuda de lectura','Aide à la lecture','Pomoc w czytaniu'],['Colour theme','Thema lliw','Tema de color','Thème de couleur','Motyw kolorystyczny'],
+['Standard','Safonol','Estándar','Standard','Standardowy'],['Large','Mawr','Grande','Grand','Duży'],['Extra large','Mawr iawn','Muy grande','Très grand','Bardzo duży'],['Huge','Enfawr','Enorme','Énorme','Ogromny'],
+['Dyslexia-friendly: off','Cyfeillgar i ddyslecsia: i ffwrdd','Apto para dislexia: no','Adapté à la dyslexie : non','Dla dyslektyków: wył.'],['Dyslexia-friendly: on','Cyfeillgar i ddyslecsia: ymlaen','Apto para dislexia: sí','Adapté à la dyslexie : oui','Dla dyslektyków: wł.'],
+['Animations on','Animeiddiadau ymlaen','Animaciones activadas','Animations activées','Animacje włączone'],['Reduce motion','Lleihau symudiad','Reducir movimiento','Réduire les animations','Ogranicz ruch'],
+['Save changes','Cadw newidiadau','Guardar cambios','Enregistrer les modifications','Zapisz zmiany'],['Reset settings','Ailosod gosodiadau','Restablecer ajustes','Réinitialiser','Przywróć ustawienia'],
+['Sage','Saets','Salvia','Sauge','Szałwia'],['Blush','Gwrid','Rubor','Rose poudré','Róż'],['Sky','Awyr','Cielo','Ciel','Niebo'],['Lavender','Lafant','Lavanda','Lavande','Lawenda'],['Night','Nos','Noche','Nuit','Noc'],['High contrast','Cyferbyniad uchel','Alto contraste','Contraste élevé','Wysoki kontrast'],
+['Settings saved to your account','Gosodiadau wedi’u cadw yn eich cyfrif','Ajustes guardados en tu cuenta','Paramètres enregistrés sur votre compte','Ustawienia zapisane na koncie'],['Settings saved on this device','Gosodiadau wedi’u cadw ar y ddyfais hon','Ajustes guardados en este dispositivo','Paramètres enregistrés sur cet appareil','Ustawienia zapisane na tym urządzeniu'],['Settings reset','Gosodiadau wedi’u hailosod','Ajustes restablecidos','Paramètres réinitialisés','Ustawienia przywrócone'],
+['Your account','Eich cyfrif','Tu cuenta','Votre compte','Twoje konto'],['Close account','Cau’r cyfrif','Cerrar cuenta','Fermer le compte','Zamknij konto'],['Name','Enw','Nombre','Nom','Imię'],['Email','E-bost','Correo electrónico','E-mail','E-mail'],['Password','Cyfrinair','Contraseña','Mot de passe','Hasło'],['Signed in as','Wedi mewngofnodi fel','Sesión iniciada como','Connecté en tant que','Zalogowano jako'],['Sign out','Allgofnodi','Cerrar sesión','Se déconnecter','Wyloguj się'],
+['Name (for new accounts)','Enw (ar gyfer cyfrifon newydd)','Nombre (para cuentas nuevas)','Nom (pour les nouveaux comptes)','Imię (dla nowych kont)'],
+['Use a verified email address. New accounts must verify their email before signing in. Use a unique password of at least 12 characters.','Defnyddiwch gyfeiriad e-bost wedi’i ddilysu. Rhaid i gyfrifon newydd ddilysu eu cyfeiriad cyn mewngofnodi. Defnyddiwch gyfrinair unigryw o 12 nod o leiaf.','Usa una dirección de correo verificada. Las cuentas nuevas deben verificarla antes de iniciar sesión. Usa una contraseña única de al menos 12 caracteres.','Utilisez une adresse e-mail vérifiée. Les nouveaux comptes doivent la vérifier avant de se connecter. Utilisez un mot de passe unique d’au moins 12 caractères.','Użyj zweryfikowanego adresu e-mail. Nowe konta muszą go zweryfikować przed zalogowaniem. Użyj unikalnego hasła o długości co najmniej 12 znaków.'],
+['I understand my tasks, settings, wellbeing answers and help requests will sync to my account, and may include sensitive health information.','Rwy’n deall y bydd fy nhasgau, gosodiadau, atebion lles a cheisiadau am help yn cysoni â’m cyfrif, ac y gallant gynnwys gwybodaeth iechyd sensitif.','Entiendo que mis tareas, ajustes, respuestas sobre bienestar y solicitudes de ayuda se sincronizarán con mi cuenta y pueden incluir información de salud sensible.','Je comprends que mes tâches, paramètres, réponses sur le bien-être et demandes d’aide seront synchronisés avec mon compte et peuvent contenir des informations de santé sensibles.','Rozumiem, że moje zadania, ustawienia, odpowiedzi dotyczące samopoczucia i prośby o pomoc będą synchronizowane z kontem i mogą zawierać wrażliwe dane dotyczące zdrowia.'],
+['Create account','Creu cyfrif','Crear cuenta','Créer un compte','Utwórz konto'],['Forgot password?','Wedi anghofio’r cyfrinair?','¿Olvidaste la contraseña?','Mot de passe oublié ?','Nie pamiętasz hasła?'],
+['Welcome to Homely','Croeso i Homely','Te damos la bienvenida a Homely','Bienvenue chez Homely','Witamy w Homely'],
+['Sign in or create an account to sync your app data and keep your progress available across devices.','Mewngofnodwch neu crëwch gyfrif i gysoni data’r ap a sicrhau bod eich cynnydd ar gael ar ddyfeisiau eraill.','Inicia sesión o crea una cuenta para sincronizar los datos de la aplicación y tener tu progreso disponible en otros dispositivos.','Connectez-vous ou créez un compte pour synchroniser les données de l’application et retrouver votre progression sur d’autres appareils.','Zaloguj się lub utwórz konto, aby synchronizować dane aplikacji i mieć dostęp do postępów na innych urządzeniach.'],
+['Use as guest','Defnyddio fel gwestai','Usar como invitado','Continuer comme invité','Kontynuuj jako gość'],
+['Guest data is stored only in this browser on this device. Some data may not be saved across devices and may be lost if browser storage is cleared. Are you sure you want to continue without an account?','Mae data gwadd yn cael ei storio yn y porwr hwn ar y ddyfais hon yn unig. Efallai na fydd rhywfaint o ddata’n cael ei gadw ar draws dyfeisiau, a gall gael ei golli os caiff storfa’r porwr ei chlirio. Ydych chi’n siŵr eich bod am barhau heb gyfrif?','Los datos de invitado se guardan solo en este navegador y dispositivo. Es posible que algunos datos no se guarden en otros dispositivos y que se pierdan si se borra el almacenamiento del navegador. ¿Seguro que quieres continuar sin una cuenta?','Les données invité sont enregistrées uniquement dans ce navigateur sur cet appareil. Certaines données peuvent ne pas être conservées d’un appareil à l’autre et être perdues si le stockage du navigateur est effacé. Voulez-vous vraiment continuer sans compte ?','Dane gościa są przechowywane tylko w tej przeglądarce na tym urządzeniu. Część danych może nie być dostępna na innych urządzeniach i może zostać utracona po wyczyszczeniu pamięci przeglądarki. Czy na pewno chcesz kontynuować bez konta?'],
+['Yes, continue as guest','Ydy, parhau fel gwestai','Sí, continuar como invitado','Oui, continuer comme invité','Tak, kontynuuj jako gość'],['Go back','Mynd yn ôl','Volver','Retour','Wróć'],
+['Your app data, including wellbeing answers and help requests, syncs to your account database.','Mae data’r ap, gan gynnwys atebion lles a cheisiadau am help, yn cysoni â chronfa ddata eich cyfrif.','Los datos de la aplicación, incluidas las respuestas sobre bienestar y las solicitudes de ayuda, se sincronizan con la base de datos de tu cuenta.','Les données de l’application, y compris les réponses sur le bien-être et les demandes d’aide, sont synchronisées avec la base de données de votre compte.','Dane aplikacji, w tym odpowiedzi dotyczące samopoczucia i prośby o pomoc, są synchronizowane z bazą danych konta.'],
+['For secure account access, open this app from an HTTPS site or localhost rather than a file on your computer.','Er mwyn cael mynediad diogel at y cyfrif, agorwch yr ap hwn o wefan HTTPS neu localhost, nid fel ffeil ar eich cyfrifiadur.','Para acceder a la cuenta de forma segura, abre esta aplicación desde un sitio HTTPS o localhost, no desde un archivo de tu ordenador.','Pour accéder au compte en toute sécurité, ouvrez cette application depuis un site HTTPS ou localhost, et non depuis un fichier sur votre ordinateur.','Aby bezpiecznie korzystać z konta, otwórz tę aplikację z witryny HTTPS lub localhost, a nie z pliku na komputerze.'],
+['Check your email for a verification link before signing in.','Gwiriwch eich e-bost am ddolen ddilysu cyn mewngofnodi.','Revisa tu correo para encontrar el enlace de verificación antes de iniciar sesión.','Consultez votre e-mail pour trouver le lien de vérification avant de vous connecter.','Przed zalogowaniem sprawdź e-mail i kliknij link weryfikacyjny.'],
+['If that address has an account, password reset instructions have been emailed.','Os oes cyfrif gyda’r cyfeiriad hwnnw, anfonwyd cyfarwyddiadau ailosod cyfrinair drwy e-bost.','Si esa dirección tiene una cuenta, se han enviado instrucciones para restablecer la contraseña.','Si cette adresse est associée à un compte, les instructions de réinitialisation ont été envoyées par e-mail.','Jeśli konto jest przypisane do tego adresu, wysłaliśmy instrukcje resetowania hasła.'],
+['Enter your email address first.','Rhowch eich cyfeiriad e-bost yn gyntaf.','Introduce primero tu dirección de correo.','Saisissez d’abord votre adresse e-mail.','Najpierw wpisz adres e-mail.'],
+['Too many attempts. Please wait a while and try again.','Gormod o ymdrechion. Arhoswch ychydig a rhowch gynnig arall arni.','Demasiados intentos. Espera un poco y vuelve a intentarlo.','Trop de tentatives. Veuillez patienter un moment avant de réessayer.','Za dużo prób. Odczekaj chwilę i spróbuj ponownie.'],
+['We could not complete that account request. Check your details or try again.','Nid oedd modd cwblhau’r cais cyfrif hwn. Gwiriwch eich manylion neu rhowch gynnig arall arni.','No se pudo completar la solicitud de cuenta. Comprueba los datos o inténtalo de nuevo.','Nous n’avons pas pu traiter cette demande de compte. Vérifiez vos informations ou réessayez.','Nie udało się wykonać tej operacji na koncie. Sprawdź dane lub spróbuj ponownie.'],
+['Account storage is unavailable. Check that the database setup script has been applied.','Nid yw storfa’r cyfrif ar gael. Gwiriwch fod sgript gosod y gronfa ddata wedi’i gweithredu.','El almacenamiento de la cuenta no está disponible. Comprueba que se haya aplicado el script de configuración de la base de datos.','Le stockage du compte est indisponible. Vérifiez que le script de configuration de la base de données a été exécuté.','Pamięć konta jest niedostępna. Sprawdź, czy uruchomiono skrypt konfiguracji bazy danych.'],
+['Choose a new password with at least 12 characters.','Dewiswch gyfrinair newydd sydd ag o leiaf 12 nod.','Elige una contraseña nueva de al menos 12 caracteres.','Choisissez un nouveau mot de passe d’au moins 12 caractères.','Wybierz nowe hasło o długości co najmniej 12 znaków.'],['New password','Cyfrinair newydd','Contraseña nueva','Nouveau mot de passe','Nowe hasło'],['Update password','Diweddaru’r cyfrinair','Actualizar contraseña','Mettre à jour le mot de passe','Zaktualizuj hasło'],
+['Use a password with at least 12 characters.','Defnyddiwch gyfrinair sydd ag o leiaf 12 nod.','Usa una contraseña de al menos 12 caracteres.','Utilisez un mot de passe d’au moins 12 caractères.','Użyj hasła o długości co najmniej 12 znaków.'],['Use a unique password with at least 12 characters.','Defnyddiwch gyfrinair unigryw sydd ag o leiaf 12 nod.','Usa una contraseña única de al menos 12 caracteres.','Utilisez un mot de passe unique d’au moins 12 caractères.','Użyj unikalnego hasła o długości co najmniej 12 znaków.'],['Please agree to account data syncing before continuing.','Cytunwch i gysoni data’r cyfrif cyn parhau.','Acepta la sincronización de los datos de la cuenta antes de continuar.','Veuillez accepter la synchronisation des données du compte avant de continuer.','Przed kontynuowaniem zaakceptuj synchronizację danych konta.'],['Signed in successfully','Wedi mewngofnodi’n llwyddiannus','Has iniciado sesión correctamente','Connexion réussie','Zalogowano pomyślnie'],['Password updated. Sign in with your new password.','Diweddarwyd y cyfrinair. Mewngofnodwch â’ch cyfrinair newydd.','Contraseña actualizada. Inicia sesión con tu nueva contraseña.','Mot de passe mis à jour. Connectez-vous avec votre nouveau mot de passe.','Hasło zostało zaktualizowane. Zaloguj się nowym hasłem.'],
+['Enter a valid email, like name@example.com.','Rhowch e-bost dilys, fel enw@enghraifft.com.','Introduce un correo válido, como nombre@ejemplo.com.','Saisissez un e-mail valide, comme nom@exemple.com.','Podaj poprawny e-mail, np. imie@przyklad.pl.'],['Welcome, §!','Croeso, §!','¡Bienvenido/a, §!','Bienvenue, § !','Witaj, §!'],['Signed out','Wedi allgofnodi','Sesión cerrada','Déconnecté','Wylogowano'],
+['Added to your list','Wedi’i ychwanegu at eich rhestr','Añadido a tu lista','Ajouté à votre liste','Dodano do listy'],['Task deleted','Tasg wedi’i dileu','Tarea eliminada','Tâche supprimée','Zadanie usunięte'],['§ crossed-off task cleared','§ tasg wedi’i chlirio','§ tarea tachada borrada','§ tâche barrée effacée','Wyczyszczono skreślone zadania: §'],['§ crossed-off tasks cleared','§ tasg wedi’u clirio','§ tareas tachadas borradas','§ tâches barrées effacées','Wyczyszczono skreślone zadania: §'],['Nothing to clear','Dim i’w glirio','Nada que borrar','Rien à effacer','Nic do wyczyszczenia'],
+['Undone (−§ points)','Dadwneud (−§ pwynt)','Deshecho (−§ puntos)','Annulé (−§ points)','Cofnięto (−§ pkt)'],['+§ points – nicely done!','+§ pwynt – da iawn!','+§ puntos: ¡bien hecho!','+§ points – bravo !','+§ pkt – świetnie!'],['🎉 Level up! You are now level §','🎉 Lefel newydd! Rydych nawr ar lefel §','🎉 ¡Subes de nivel! Ahora eres nivel §','🎉 Niveau supérieur ! Vous êtes au niveau §','🎉 Nowy poziom! Masz teraz poziom §'],
+['Ask for help','Gofyn am help','Pedir ayuda','Demander de l’aide','Poproś o pomoc'],
+['Send a request to someone who can help at home. It is saved on this device, and you can email it from your own email app.','Anfonwch gais at rywun all helpu gartref. Caiff ei gadw ar y ddyfais hon, a gallwch ei e-bostio o’ch ap e-bost.','Envía una solicitud a alguien que pueda ayudarte en casa. Se guarda en este dispositivo y puedes enviarla por correo desde tu app.','Envoyez une demande à quelqu’un qui peut aider à domicile. Elle est enregistrée sur cet appareil et vous pouvez l’envoyer par e-mail.','Wyślij prośbę do osoby, która pomoże w domu. Jest zapisywana na tym urządzeniu i możesz wysłać ją e-mailem.'],
+['Your name','Eich enw','Tu nombre','Votre nom','Twoje imię'],['Email or phone','E-bost neu ffôn','Correo o teléfono','E-mail ou téléphone','E-mail lub telefon'],['Who should help?','Pwy ddylai helpu?','¿Quién debe ayudar?','Qui doit aider ?','Kto ma pomóc?'],['What do you need?','Beth sydd ei angen arnoch?','¿Qué necesitas?','De quoi avez-vous besoin ?','Czego potrzebujesz?'],
+['GP surgery','Meddygfa','Centro de salud','Cabinet médical','Przychodnia'],['Council','Cyngor','Ayuntamiento','Mairie','Urząd gminy'],['Repair or damp','Atgyweirio neu leithder','Reparación o humedad','Réparation ou humidité','Naprawa lub wilgoć'],['Care visit','Ymweliad gofal','Visita de cuidados','Visite d’aide','Wizyta opiekuna'],['Medicines','Meddyginiaethau','Medicamentos','Médicaments','Leki'],['Feeling lonely','Teimlo’n unig','Me siento solo/a','Je me sens seul(e)','Czuję się samotnie'],['Something else','Rhywbeth arall','Otra cosa','Autre chose','Coś innego'],
+['How urgent is it?','Pa mor frys yw hi?','¿Qué tan urgente es?','Quelle est l’urgence ?','Jak pilne to jest?'],['Not urgent','Ddim yn frys','No urgente','Pas urgent','Niepilne'],['This week','Yr wythnos hon','Esta semana','Cette semaine','W tym tygodniu'],['Today','Heddiw','Hoy','Aujourd’hui','Dziś'],
+['Tell us more','Dywedwch fwy wrthym','Cuéntanos más','Dites-nous en plus','Opisz więcej'],['Include my home health check result','Cynnwys canlyniad fy ngwiriad iechyd cartref','Incluir el resultado de mi revisión del hogar','Inclure le résultat de mon bilan du logement','Dołącz wynik oceny mojego domu'],
+['Send request','Anfon cais','Enviar solicitud','Envoyer la demande','Wyślij prośbę'],['My requests','Fy ngheisiadau','Mis solicitudes','Mes demandes','Moje prośby'],['No requests yet.','Dim ceisiadau eto.','Aún no hay solicitudes.','Aucune demande pour l’instant.','Brak próśb.'],['Email this request','E-bostio’r cais hwn','Enviar por correo','Envoyer par e-mail','Wyślij e-mailem'],['Delete','Dileu','Eliminar','Supprimer','Usuń'],
+['Please enter your name.','Rhowch eich enw.','Introduce tu nombre.','Veuillez saisir votre nom.','Podaj swoje imię.'],['Please enter an email address or phone number.','Rhowch gyfeiriad e-bost neu rif ffôn.','Introduce un correo o un teléfono.','Veuillez saisir un e-mail ou un numéro de téléphone.','Podaj e-mail lub numer telefonu.'],['Please tell us a little about what you need.','Dywedwch ychydig wrthym am yr hyn sydd ei angen arnoch.','Cuéntanos un poco qué necesitas.','Dites-nous brièvement de quoi vous avez besoin.','Napisz krótko, czego potrzebujesz.'],['Complete the home health check first, or untick the box.','Cwblhewch y gwiriad iechyd cartref yn gyntaf, neu dad-diciwch y blwch.','Completa primero la revisión del hogar o desmarca la casilla.','Remplissez d’abord le bilan du logement, ou décochez la case.','Najpierw wypełnij ocenę domu lub odznacz pole.'],
+['Request saved on this device','Cais wedi’i gadw ar y ddyfais hon','Solicitud guardada en este dispositivo','Demande enregistrée sur cet appareil','Prośba zapisana na tym urządzeniu'],['Request deleted','Cais wedi’i ddileu','Solicitud eliminada','Demande supprimée','Prośba usunięta']];
+const DICT={};LANGS.slice(1).forEach((l,i)=>{DICT[l[0]]={};TR.forEach(r=>DICT[l[0]][r[0]]=r[i+1])});
+function T(s){
+ if(S.lang==='en'||!DICT[S.lang])return s;const k=s.trim(),d=DICT[S.lang];if(!k)return s;let o=d[k];
+ if(o===undefined){
+  if(k.startsWith('★ ')||k.startsWith('🔒 '))o=k.slice(0,k.indexOf(' ')+1)+T(k.slice(k.indexOf(' ')+1));
+  else if(k.includes(' · '))o=k.split(' · ').map(T).join(' · ');
+  else for(const key in d){const i=key.indexOf('§');if(i<0)continue;const a=key.slice(0,i),b=key.slice(i+1);if(k.length>a.length+b.length&&k.startsWith(a)&&k.endsWith(b)){o=d[key].replace('§',()=>T(k.slice(a.length,k.length-b.length)));break}}}
+ return o===undefined?s:s.replace(k,()=>o)}
+const mo=new MutationObserver(()=>{if(mo.q)return;mo.q=1;requestAnimationFrame(()=>{mo.q=0;applyLang()})});
+function applyLang(){
+ document.documentElement.lang=S.lang;$('#lang').value=S.lang;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){if(!n.nodeValue.trim()||n.parentNode.closest('script,style'))continue;if(n._o===undefined)n._o=n.nodeValue;const v=T(n._o);if(n.nodeValue!==v)n.nodeValue=v}
+ $$('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{if(!e.hasAttribute(a))return;const k='_'+a;if(e[k]===undefined)e[k]=e.getAttribute(a);const v=T(e[k]);if(e.getAttribute(a)!==v)e.setAttribute(a,v)}));
+ mo.takeRecords()}
+$('#lang').innerHTML=LANGS.map(l=>`<option value='${l[0]}'>${l[1]}</option>`).join('');
+$('#lang').onchange=e=>{S.lang=e.target.value;applySettings();renderStreak()};
+$$('.lk small').forEach(s=>{s.firstChild.nodeValue='Open website'});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+loadSettings();applySettings();loadData();renderAll();if(!authClient)showWelcomeGate();
+</script>
+</body>
+</html>
