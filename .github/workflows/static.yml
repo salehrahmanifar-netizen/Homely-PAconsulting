@@ -43,7 +43,7 @@ jobs:
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] && [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "Supabase auth is not configured. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY as repository Actions variables."
+            echo "Using the public Supabase config fallback from supabase-config.js; Actions variables can override it."
             exit 0
           fi
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then

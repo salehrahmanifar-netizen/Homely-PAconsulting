@@ -10,7 +10,7 @@ The repository's GitHub Actions Pages workflow publishes the app over HTTPS. It 
 2. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
 3. Push to the `main` branch, or run the workflow manually from **Actions**. After deployment, the site URL is `https://<owner>.github.io/<repository>/`.
 
-The repository contents are public. Never commit or publish Supabase secret/service-role keys. The checked-in `supabase-config.js` is an empty local fallback. The Pages workflow builds a browser config from the repository Actions variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; only a Supabase publishable key (or legacy anon key) may be used there.
+The repository contents are public. Never commit or publish Supabase secret/service-role keys. `supabase-config.js` contains the public browser config fallback; the Pages workflow can override it from the Actions variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Only a Supabase publishable key (or legacy anon key) may be used in either place.
 
 ## Configure the Supabase project
 
@@ -19,11 +19,11 @@ The repository contents are public. Never commit or publish Supabase secret/serv
 3. In **Authentication → Providers → Email**, require email confirmation. Set the minimum password length to at least 12 characters and enable leaked-password protection when available.
 4. Configure the site's HTTPS URL and exact sign-up/recovery redirect URLs under **Authentication → URL Configuration**. For local development, use a local HTTP server on `localhost`; opening this HTML file with `file://` is intentionally not supported for account access.
 5. Add the deployed HTTPS origin and local development URL to the redirect allow list. Configure email rate limits and CAPTCHA/anti-bot protection in the Supabase project.
-6. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add:
+6. To override the checked-in public fallback, in the GitHub repository open **Settings → Secrets and variables → Actions → Variables** and add:
    - `SUPABASE_URL`: the project's HTTPS URL from **Project Settings → API**.
    - `SUPABASE_PUBLISHABLE_KEY`: its publishable key (or legacy anon key) from **Project Settings → API**.
    These values are intended for browser use. Do not use a `service_role` or secret key.
-7. Push to `main` or run the Pages workflow manually. It writes the two public values into the generated `supabase-config.js` in the deployment artifact; the source fallback remains empty. The Supabase JavaScript client is loaded from jsDelivr.
+7. Push to `main` or run the Pages workflow manually. It writes the two public values into the generated `supabase-config.js` in the deployment artifact when both Actions variables are set; otherwise the checked-in fallback is used. The Supabase JavaScript client is loaded from jsDelivr.
 
 To run the SQL script, open the Supabase project dashboard, select **SQL Editor → New query**, paste the complete contents of [`supabase-account-data.sql`](./supabase-account-data.sql), and choose **Run**. The app expects the resulting `public.account_data` table to be available to the authenticated role.
 
